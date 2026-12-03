@@ -547,3 +547,17 @@
     .shell {
       z-index: 1;
     }
+
+    .visual {
+      min-height: 620px;
+    }
+
+    .visual-copy {
+      bottom: 0;
+    }
+
+    @media(max-width:760px) {
+      .visual {
+        min-height: 290px;
+      }
+    }
