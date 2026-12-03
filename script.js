@@ -91,7 +91,7 @@
       $('adminSetupNotice').hidden = signup || !hasNewAdminCredentials;
       $('loginTab').classList.toggle('active', !signup); $('signupTab').classList.toggle('active', signup);
       $('loginTab').setAttribute('aria-selected', String(!signup)); $('signupTab').setAttribute('aria-selected', String(signup));
-      $('heading').textContent = signup ? 'Create your account' : 'Welcome back';
+      $('heading').textContent = signup ? 'Create your account' : 'Login';
       $('subtitle').textContent = signup ? 'Join the EduVerse learning experience.' : 'Sign in to continue to your EduVerse.';
       $('nameField').classList.toggle('hidden', !signup); $('roleField').classList.toggle('hidden', !signup); $('subroleField').classList.toggle('hidden', !signup); $('confirmField').classList.toggle('hidden', !signup); if (signup) { $('subroleField').classList.add('hidden'); $('roleHint').classList.add('hidden'); $('subrole').replaceChildren(new Option('Select your main role first', '')); $('subrole').disabled = true; $('role').value = ''; }
       $('loginOptions').classList.toggle('hidden', signup); $('submitBtn').textContent = signup ? 'CREATE ACCOUNT' : 'SIGN IN';
