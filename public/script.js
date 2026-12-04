@@ -239,11 +239,72 @@
         }
         localStorage.setItem(managedUsersKey, JSON.stringify(users));
         if (applications) localStorage.setItem(admissionsPipelineKey, JSON.stringify(applications));
+          if (window.eduVerseSupabase) {
+            const { data, error } = await window.eduVerseSupabase.auth.signUp({
+              email,
+              password,
+              options: {
+                data: {
+                  full_name: $('fullname').value.trim(),
+                  role,
+                  designation: subroleLabel
+                }
+              }
+            });
+            if (error) {
+              $('notice').textContent = `Could not create the Supabase account: ${error.message}`;
+              return;
+            }
+            if (data.user) {
+              if (role === 'student') {
+                const year = new Date().getFullYear();
+                const trackingId = `APP-${year}-${String(Date.now()).slice(-6)}`;
+                await window.eduVerseSupabase.from('admissions').insert({
+                  tracking_id: trackingId,
+                  user_id: data.user.id,
+                  full_name: $('fullname').value.trim(),
+                  email: email.toLowerCase()
+                });
+              }
+            }
+          }
         setMode('login');
         $('email').value = email;
         $('password').value = '';
         $('notice').textContent = 'Your account request was submitted for administrator approval. Sign-in and a role-based ID card will be enabled after approval.';
       } else {
+        if (window.eduVerseSupabase) {
+          const { data, error } = await window.eduVerseSupabase.auth.signInWithPassword({ email, password });
+          if (!error && data.user) {
+            const { data: profile, error: profileError } = await window.eduVerseSupabase
+              .from('profiles')
+              .select('role,status')
+              .eq('id', data.user.id)
+              .single();
+            if (!profileError && profile?.status === 'active') {
+              const role = profile.role;
+              const userId = data.user.id;
+              if ($('remember').checked) {
+                localStorage.setItem(authKey, 'true');
+                localStorage.setItem(roleKey, role);
+                localStorage.setItem('eduverse-demo-user-id', userId);
+                localStorage.setItem('eduverse-demo-user-email', email.toLowerCase());
+              } else {
+                sessionStorage.setItem(authKey, 'true');
+                sessionStorage.setItem(roleKey, role);
+                sessionStorage.setItem('eduverse-demo-user-id', userId);
+                sessionStorage.setItem('eduverse-demo-user-email', email.toLowerCase());
+              }
+              window.location.replace(roleHomePaths[role] || roleHomePaths.student);
+              return;
+            }
+            if (!profileError && profile?.status === 'pending') {
+              await window.eduVerseSupabase.auth.signOut();
+              $('notice').textContent = 'Your account is still awaiting administrator approval.';
+              return;
+            }
+          }
+        }
         const account = activeSuperAdmin || await superAdminSetup;
         if (!account) return;
         const passwordHash = await hashPassword(password, account.salt);
