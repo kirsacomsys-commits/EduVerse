@@ -1,1 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attendance Management — EduVerse</title><link rel="stylesheet" href="../../assets/css/management.css"></head><body><main class="shell"><header class="topbar"><div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Attendance Management</small></div></div><div class="actions"><a href="../../dashboard/">← Dashboard</a><a class="primary" href="#">Take Attendance</a></div></header><section class="heading"><h1>Attendance Management</h1><p>Daily attendance, absence reports and participation records.</p></section><section class="stats"><div class="stat"><span>PRESENT TODAY</span><strong>92%</strong><small>+3% today</small></div><div class="stat"><span>ABSENT TODAY</span><strong>68</strong><small>Students</small></div><div class="stat"><span>CLASSES</span><strong>46</strong><small>Completed</small></div><div class="stat"><span>MONTHLY RATE</span><strong>89%</strong><small>Average</small></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Attendance Management — EduVerse</title>
+  <link rel="icon" type="image/png" href="../../assets/logo-02.png">
+  <link rel="stylesheet" href="../../assets/css/management.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Attendance Management</small></div></div>
+      <div class="actions"><a href="../../dashboard/">← Dashboard</a><button class="primary" id="addItem" type="button">Open Scanner</button></div>
+    </header>
+
+    <section class="heading">
+      <p class="kicker">ATTENDANCE OPERATIONS</p>
+      <h1>Attendance Management</h1>
+      <p>Monitor biometrics, QR check-ins, live campus activity and attendance reports.</p>
+    </section>
+
+    <section class="filters" aria-label="Attendance filters">
+      <label>Campus<select id="campusFilter"><option>Main Campus</option><option>North Campus</option><option>Online Campus</option></select></label>
+      <label>Location<select id="locationFilter"><option>All Locations</option><option>Main Gate</option><option>Science Block</option><option>Library</option><option>Lab 1</option></select></label>
+      <label>Device<select id="deviceFilter"><option>All Devices</option><option>BioGate-M01</option><option>QR-Scanner-A12</option><option>Live-Tracker-N3</option></select></label>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>PRESENT TODAY</span><strong>92%</strong><small>+3% today</small></div>
+      <div class="stat"><span>ABSENT TODAY</span><strong>68</strong><small>Students</small></div>
+      <div class="stat"><span>LIVE DEVICES</span><strong>14</strong><small>Across 3 campuses</small></div>
+      <div class="stat"><span>MONTHLY RATE</span><strong>89%</strong><small>Average</small></div>
+    </section>
+
+    <nav class="tabs" aria-label="Attendance management sections" role="tablist">
+      <button class="tab active" id="biometricTab" type="button" role="tab" aria-selected="true" data-tab="biometric">Biometric</button>
+      <button class="tab" id="qrTab" type="button" role="tab" aria-selected="false" data-tab="qr">QR Scanner</button>
+      <button class="tab" id="liveTab" type="button" role="tab" aria-selected="false" data-tab="live">Live Tracking</button>
+      <button class="tab" id="reportsTab" type="button" role="tab" aria-selected="false" data-tab="reports">Reports</button>
+    </nav>
+
+    <section class="tab-panel active" role="tabpanel" data-panel="biometric">
+      <div class="section-toolbar"><div><h2>Biometric Devices</h2><p>Fingerprint and face-recognition check-in devices</p></div><span class="count-badge">6 devices online</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">BM</div><div><h3>BioGate-M01</h3><p>Main Gate · Main Campus · 438 check-ins</p></div><span class="status active-status">Online</span></article>
+        <article class="entity-card"><div class="entity-icon">BF</div><div><h3>BioFace-M02</h3><p>Main Library · Main Campus · 286 check-ins</p></div><span class="status active-status">Online</span></article>
+        <article class="entity-card"><div class="entity-icon">BN</div><div><h3>BioGate-N03</h3><p>North Entrance · North Campus · 352 check-ins</p></div><span class="status active-status">Online</span></article>
+        <article class="entity-card"><div class="entity-icon">BL</div><div><h3>BioLab-L04</h3><p>Science Laboratory · Main Campus · 174 check-ins</p></div><span class="status pending-status">Syncing</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="qr" hidden>
+      <div class="section-toolbar"><div><h2>QR Scanner Stations</h2><p>Station activity, generated codes and rapid check-ins</p></div><span class="count-badge">5 stations active</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">Q1</div><div><h3>QR-Scanner-A12</h3><p>Auditorium · Main Campus · 196 scans</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">Q2</div><div><h3>QR-Scanner-L08</h3><p>Library · Main Campus · 132 scans</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">Q3</div><div><h3>QR-Scanner-N21</h3><p>North Hall · North Campus · 118 scans</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">Q4</div><div><h3>QR-Scanner-O04</h3><p>Virtual Classroom · Online Campus · 91 scans</p></div><span class="status pending-status">Review</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="live" hidden>
+      <div class="section-toolbar"><div><h2>Live Campus Tracking</h2><p>Real-time attendance feed across campuses and locations</p></div><span class="count-badge">842 live records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">MC</div><div><h3>Main Campus</h3><p>526 present · 38 absent · 4 devices alert</p></div><span class="status active-status">Live</span></article>
+        <article class="entity-card"><div class="entity-icon">NC</div><div><h3>North Campus</h3><p>214 present · 19 absent · 2 devices alert</p></div><span class="status active-status">Live</span></article>
+        <article class="entity-card"><div class="entity-icon">OC</div><div><h3>Online Campus</h3><p>102 connected · 11 delayed · 1 device alert</p></div><span class="status pending-status">Monitoring</span></article>
+        <article class="entity-card"><div class="entity-icon">LT</div><div><h3>Live-Tracker-N3</h3><p>North Gate · GPS and Wi-Fi validation enabled</p></div><span class="status active-status">Tracking</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="reports" hidden>
+      <div class="section-toolbar"><div><h2>Attendance Reports</h2><p>Campus, location, device and period-based reporting</p></div><span class="count-badge">12 reports</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">DY</div><div><h3>Daily Attendance</h3><p>All campuses · current day</p></div><span class="status active-status">Ready</span></article>
+        <article class="entity-card"><div class="entity-icon">WE</div><div><h3>Weekly Summary</h3><p>Campus and location breakdown</p></div><span class="status active-status">Ready</span></article>
+        <article class="entity-card"><div class="entity-icon">AB</div><div><h3>Absence Report</h3><p>68 unresolved absence records</p></div><span class="status pending-status">Review</span></article>
+        <article class="entity-card"><div class="entity-icon">DV</div><div><h3>Device Performance</h3><p>Sync status and hardware exceptions</p></div><span class="status active-status">Ready</span></article>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/attendance-controller.js"></script>
+</body>
+</html>

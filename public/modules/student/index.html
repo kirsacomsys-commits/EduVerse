@@ -1,1 +1,119 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Management — EduVerse</title><link rel="stylesheet" href="../../assets/css/management.css"></head><body><main class="shell"><header class="topbar"><div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Student Management</small></div></div><div class="actions"><a href="../../dashboard/">← Dashboard</a><a class="primary" href="#">Add Student</a></div></header><section class="heading"><h1>Student Management</h1><p>Enrollment records, student profiles and academic status.</p></section><section class="stats"><div class="stat"><span>TOTAL STUDENTS</span><strong>945</strong><small>Enrolled</small></div><div class="stat"><span>NEW ADMISSIONS</span><strong>38</strong><small>This month</small></div><div class="stat"><span>PENDING APPROVAL</span><strong>12</strong><small>Applications</small></div><div class="stat"><span>GRADUATING</span><strong>116</strong><small>This year</small></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Management — EduVerse</title>
+  <link rel="icon" type="image/png" href="../../assets/logo-02.png">
+  <link rel="stylesheet" href="../../assets/css/management.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="route-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../dashboard/">Dashboard</a><span>/</span>
+      <strong>Student Management</strong><span>/</span><span id="routeLabel">Inquiry</span>
+    </nav>
+    <header class="topbar">
+      <div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Student Management</small></div></div>
+      <div class="actions"><a href="../../dashboard/">← Dashboard</a><button class="primary" id="addItem" type="button">New Inquiry</button></div>
+    </header>
+
+    <section class="heading">
+      <p class="kicker">STUDENT ADMISSIONS</p>
+      <h1>Student Management</h1>
+      <p>Stage-confirmed admission records across counseling, registration, payment, admission and enrollment.</p>
+    </section>
+
+    <section class="filters" aria-label="Admissions filters">
+      <label class="search-filter">Search<input id="studentSearch" type="search" placeholder="Name or application"></label>
+      <label>Campus<select id="campusFilter"><option>All Campuses</option><option>Main Campus</option><option>North Campus</option><option>Online Campus</option></select></label>
+      <label>Domain<select id="domainFilter"><option>All Domains</option><option>Science & Technology</option><option>Business Studies</option><option>Arts & Humanities</option><option>Health Sciences</option></select></label>
+      <label>Track<select id="trackFilter"><option>All Tracks</option><option>Undergraduate</option><option>Postgraduate</option><option>Online Certificate</option><option>Vocational Training</option></select></label>
+      <label>Department<select id="departmentFilter"><option>All Departments</option><option>Computer Science</option><option>Business Analytics</option><option>Engineering</option><option>Health Sciences</option></select></label>
+      <label>Status<select id="statusFilter"><option>All Statuses</option><option>Pending Approval</option><option>Approved</option></select></label>
+    </section>
+
+    <nav class="tabs" aria-label="Student management sections" role="tablist">
+      <button class="tab active" id="inquiryTab" type="button" role="tab" aria-selected="true" data-tab="inquiry">Inquiry</button>
+      <button class="tab" id="counselingTab" type="button" role="tab" aria-selected="false" data-tab="counseling">Counseling</button>
+      <button class="tab" id="registrationTab" type="button" role="tab" aria-selected="false" data-tab="registration">Registration</button>
+      <button class="tab" id="paymentTab" type="button" role="tab" aria-selected="false" data-tab="payment">Payment</button>
+      <button class="tab" id="admissionTab" type="button" role="tab" aria-selected="false" data-tab="admission">Admission</button>
+      <button class="tab" id="enrollmentTab" type="button" role="tab" aria-selected="false" data-tab="enrollment">Enrollment</button>
+    </nav>
+
+    <section class="pipeline" aria-label="Student admissions pipeline">
+      <div class="pipeline-head"><div><h2>Admission Pipeline</h2><p>Ayesha Khan · APP-2026-0041</p></div><span class="count-badge" id="pipelineStatus">Inquiry</span></div>
+      <div class="pipeline-steps">
+        <span class="pipeline-step active" data-step="inquiry">1 · Inquiry</span>
+        <span class="pipeline-step" data-step="counseling">2 · Counseling</span>
+        <span class="pipeline-step" data-step="registration">3 · Registration</span>
+        <span class="pipeline-step" data-step="payment">4 · Payment</span>
+        <span class="pipeline-step" data-step="admission">5 · Admission</span>
+        <span class="pipeline-step" data-step="enrollment">6 · Enrollment</span>
+      </div>
+    </section>
+
+    <section class="tab-panel active" role="tabpanel" data-panel="inquiry">
+      <div class="section-toolbar"><div><h2>Confirmed Inquiries</h2><p>Records approved for counseling review</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="inquiry" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · Computer Science · Main Campus · Undergraduate</p></div>
+          <div class="card-actions"><span class="status pending-status" data-applicant-status>New Inquiry</span><button class="workflow-button" type="button" data-action="assign-counseling">Assign to Counseling</button><button class="workflow-button secondary-action" type="button" data-action="direct-registration">Send to Registration</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="counseling" hidden>
+      <div class="section-toolbar"><div><h2>Counseling Assignments</h2><p>Shown only for inquiry records assigned to counseling</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="counseling" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · Computer Science · Counseling completed by Dr. Ali Hassan</p></div>
+          <div class="card-actions"><span class="status pending-status" data-applicant-status>Awaiting Counseling Approval</span><button class="workflow-button" type="button" data-action="approve-registration">Approve & Send to Registration</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="registration" hidden>
+      <div class="section-toolbar"><div><h2>Approved Registrations</h2><p>Applicants from counseling or direct inquiry registration</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="registration" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · CNIC and academic documents verified</p></div>
+          <div class="card-actions"><span class="status active-status" data-applicant-status>Ready for Registration</span><button class="workflow-button" type="button" data-action="approve-registration">Approve Registration</button><button class="workflow-button secondary-action" type="button" data-action="schedule-payment">Schedule Payment</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="payment" hidden>
+      <div class="section-toolbar"><div><h2>Payment for Approved Registrations</h2><p>Fees are available only after registration confirmation</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="payment" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan · Fee Schedule</h3><p id="feeScheduleText">Registration Rs. 5,000 · Tuition Rs. 45,000</p></div>
+          <div class="card-actions"><span class="status pending-status" data-applicant-status>Fee Unpaid</span><button class="workflow-button" type="button" data-action="generate-fee">Generate Fee</button><button class="workflow-button secondary-action" type="button" data-action="receive-fee">Receive Payment</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="admission" hidden>
+      <div class="section-toolbar"><div><h2>Confirmed Admissions</h2><p>Only applicants with received and verified payment</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="admission" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>Computer Science · Main Campus · Payment verified</p><label class="certificate-check"><input id="certificateRequired" type="checkbox"> Certificate / Professional Certification Required</label></div>
+          <div class="card-actions"><span class="status pending-status" data-applicant-status>Payment Verified</span><button class="workflow-button" type="button" data-action="confirm-admission">Confirm Admission</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-panel" role="tabpanel" data-panel="enrollment" hidden>
+      <div class="section-toolbar"><div><h2>Confirmed Enrollments</h2><p>Only students confirmed after admission and enrollment payment</p></div><span class="count-badge" data-stage-count>0 records</span></div>
+      <div class="entity-grid">
+        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="enrollment" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
+          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p id="enrollmentText">Computer Science · Main Campus · Semester 1</p></div>
+          <div class="card-actions"><span class="status pending-status" data-applicant-status>Awaiting Enrollment</span><button class="workflow-button" type="button" data-action="complete-enrollment">Complete Enrollment</button><button class="workflow-button secondary-action" type="button" data-action="allow-exam" disabled>Allow for Exams</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/student-controller.js"></script>
+</body>
+</html>

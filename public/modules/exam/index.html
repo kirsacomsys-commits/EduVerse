@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exam Management — EduVerse</title><link rel="stylesheet" href="../../assets/css/management.css"></head><body><main class="shell"><header class="topbar"><div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Exam Management</small></div></div><div class="actions"><a href="../../dashboard/">← Dashboard</a><a class="primary" href="#">Schedule Exam</a></div></header><section class="heading"><h1>Exam Management</h1><p>Examination schedules, assessments and result publication.</p></section><section class="stats"><div class="stat"><span>UPCOMING EXAMS</span><strong>18</strong><small>This month</small></div><div class="stat"><span>PENDING RESULTS</span><strong>6</strong><small>Courses</small></div><div class="stat"><span>ASSESSMENTS</span><strong>124</strong><small>Completed</small></div><div class="stat"><span>PASS RATE</span><strong>91%</strong><small>Latest term</small></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam Management — EduVerse</title>
+  <link rel="icon" type="image/png" href="../../assets/logo-02.png">
+  <link rel="stylesheet" href="../../assets/css/management.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../../assets/logo-02.png" alt="">
+        <div><strong>EDUVERSE BY AIPECT</strong><small>Exam Management</small></div>
+      </div>
+      <div class="actions">
+        <a href="../../dashboard/">← Dashboard</a>
+        <button class="primary" id="addItem" type="button">Schedule Exam</button>
+      </div>
+    </header>
+
+    <section class="heading">
+      <p class="kicker">ASSESSMENT CENTER</p>
+      <h1>Exam Management</h1>
+      <p>Manage examinations, question banks, rubrics, grading, results and analytics.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>UPCOMING EXAMS</span><strong>18</strong><small>This month</small></div>
+      <div class="stat"><span>PENDING RESULTS</span><strong>6</strong><small>Courses</small></div>
+      <div class="stat"><span>ASSESSMENTS</span><strong>124</strong><small>Completed</small></div>
+      <div class="stat"><span>PASS RATE</span><strong>91%</strong><small>Latest term</small></div>
+    </section>
+
+    <nav class="tabs" aria-label="Exam management sections" role="tablist">
+      <button class="tab active" id="examsTab" type="button" role="tab" aria-selected="true" aria-controls="examsPanel" data-tab="exams">Exams</button>
+      <button class="tab" id="bankTab" type="button" role="tab" aria-selected="false" aria-controls="bankPanel" data-tab="question-bank">Question Bank</button>
+      <button class="tab" id="rubricsTab" type="button" role="tab" aria-selected="false" aria-controls="rubricsPanel" data-tab="rubrics">Rubrics</button>
+      <button class="tab" id="gradingTab" type="button" role="tab" aria-selected="false" aria-controls="gradingPanel" data-tab="grading">Grading</button>
+      <button class="tab" id="resultsTab" type="button" role="tab" aria-selected="false" aria-controls="resultsPanel" data-tab="results">Results</button>
+      <button class="tab" id="analyticsTab" type="button" role="tab" aria-selected="false" aria-controls="analyticsPanel" data-tab="analytics">Analytics</button>
+    </nav>
+
+    <section class="tab-panel active" id="examsPanel" role="tabpanel" aria-labelledby="examsTab" data-panel="exams">
+      <div class="section-toolbar"><div><h2>Examination Schedule</h2><p>Upcoming and active examination sessions</p></div><span class="count-badge">18 scheduled</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">CS</div><div><h3>Introduction to Computing</h3><p>18 Dec · 09:00 AM · Hall A</p></div><span class="status active-status">Scheduled</span></article>
+        <article class="entity-card"><div class="entity-icon">BA</div><div><h3>Business Analytics</h3><p>20 Dec · 11:00 AM · Hall B</p></div><span class="status active-status">Scheduled</span></article>
+        <article class="entity-card"><div class="entity-icon">DE</div><div><h3>Digital Engineering</h3><p>22 Dec · 09:00 AM · Lab 3</p></div><span class="status pending-status">Draft</span></article>
+        <article class="entity-card"><div class="entity-icon">MA</div><div><h3>Applied Mathematics</h3><p>23 Dec · 01:00 PM · Hall C</p></div><span class="status active-status">Scheduled</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="bankPanel" role="tabpanel" aria-labelledby="bankTab" data-panel="question-bank" hidden>
+      <div class="section-toolbar"><div><h2>Question Bank</h2><p>Reusable questions organized by subject and difficulty</p></div><span class="count-badge">1,248 questions</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">MC</div><div><h3>Multiple Choice</h3><p>486 questions · 12 subjects</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">SA</div><div><h3>Short Answer</h3><p>328 questions · 9 subjects</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">ES</div><div><h3>Essays</h3><p>214 questions · 8 subjects</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">PR</div><div><h3>Practical</h3><p>220 tasks · 7 subjects</p></div><span class="status active-status">Active</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="rubricsPanel" role="tabpanel" aria-labelledby="rubricsTab" data-panel="rubrics" hidden>
+      <div class="section-toolbar"><div><h2>Rubrics</h2><p>Assessment criteria and performance scales</p></div><span class="count-badge">36 rubrics</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">WR</div><div><h3>Written Assessment</h3><p>Content · Structure · Analysis · Evidence</p></div><span class="status active-status">Published</span></article>
+        <article class="entity-card"><div class="entity-icon">PR</div><div><h3>Practical Evaluation</h3><p>Accuracy · Process · Safety · Reporting</p></div><span class="status active-status">Published</span></article>
+        <article class="entity-card"><div class="entity-icon">PR</div><div><h3>Presentation</h3><p>Research · Delivery · Design · Questions</p></div><span class="status active-status">Published</span></article>
+        <article class="entity-card"><div class="entity-icon">PJ</div><div><h3>Project Work</h3><p>Planning · Execution · Quality · Reflection</p></div><span class="status pending-status">Draft</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="gradingPanel" role="tabpanel" aria-labelledby="gradingTab" data-panel="grading" hidden>
+      <div class="section-toolbar"><div><h2>Grading Workspace</h2><p>Mark submissions and manage grade reviews</p></div><span class="count-badge">6 pending</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">4A</div><div><h3>Introduction to Computing</h3><p>124 submissions · 108 graded</p></div><span class="status active-status">87% complete</span></article>
+        <article class="entity-card"><div class="entity-icon">4B</div><div><h3>Business Analytics</h3><p>96 submissions · 79 graded</p></div><span class="status pending-status">82% complete</span></article>
+        <article class="entity-card"><div class="entity-icon">4C</div><div><h3>Digital Engineering</h3><p>112 submissions · 112 graded</p></div><span class="status active-status">Complete</span></article>
+        <article class="entity-card"><div class="entity-icon">4D</div><div><h3>Applied Mathematics</h3><p>88 submissions · 54 graded</p></div><span class="status pending-status">61% complete</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="resultsPanel" role="tabpanel" aria-labelledby="resultsTab" data-panel="results" hidden>
+      <div class="section-toolbar"><div><h2>Published Results</h2><p>Final marks, result status and transcript readiness</p></div><span class="count-badge">91% pass rate</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">T1</div><div><h3>Term 1 Results</h3><p>945 students · 84 courses</p></div><span class="status active-status">Published</span></article>
+        <article class="entity-card"><div class="entity-icon">T2</div><div><h3>Term 2 Results</h3><p>912 students · 81 courses</p></div><span class="status pending-status">Review</span></article>
+        <article class="entity-card"><div class="entity-icon">TR</div><div><h3>Transcripts</h3><p>116 graduating students</p></div><span class="status active-status">Ready</span></article>
+        <article class="entity-card"><div class="entity-icon">RV</div><div><h3>Result Reviews</h3><p>14 student requests</p></div><span class="status pending-status">Open</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="analyticsPanel" role="tabpanel" aria-labelledby="analyticsTab" data-panel="analytics" hidden>
+      <div class="section-toolbar"><div><h2>Exam Analytics</h2><p>Performance trends and assessment insights</p></div><span class="count-badge">Latest term</span></div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">91</div><div><h3>Overall Pass Rate</h3><p>Up 3% compared with the previous term</p></div><span class="status active-status">Positive</span></article>
+        <article class="entity-card"><div class="entity-icon">72</div><div><h3>Average Score</h3><p>72.4 across all assessments</p></div><span class="status active-status">Stable</span></article>
+        <article class="entity-card"><div class="entity-icon">14</div><div><h3>Subject Gaps</h3><p>Subjects below the 70% target</p></div><span class="status pending-status">Review</span></article>
+        <article class="entity-card"><div class="entity-icon">6</div><div><h3>At-Risk Courses</h3><p>Require teaching intervention</p></div><span class="status pending-status">Action</span></article>
+      </div>
+    </section>
+  </main>
+  <script src="../../assets/js/exam-controller.js"></script>
+</body>
+</html>
