@@ -7,15 +7,16 @@
   <meta name="theme-color" content="#050b1b">
   <title>EduVerse by Aipect</title>
   <link rel="icon" type="image/png" href="./assets/logo-02.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=brand-ui2-20261204">
  
 </head>
 
 <body>
+  <canvas class="scene-canvas" id="sceneCanvas" aria-hidden="true"></canvas>
   <div class="ambient"></div>
   <main class="shell">
     <section class="visual" aria-label="AIPECT visual identity">
-      <div class="orbit">
+      <div class="orbit" aria-hidden="true">
         <div class="arc"></div>
         <div class="arc two"></div>
       </div>
@@ -82,12 +83,13 @@
         <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
         <div class="notice" id="notice" role="status" aria-live="polite"></div>
       </form>
-      <div class="foot">DEMO ACCESS · CONNECT BACKEND AUTHENTICATION BEFORE PRODUCTION</div>
+      <div class="foot">SECURE ACCOUNT ACCESS · EDUVERSE BY AIPECT</div>
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="./supabase-config.js"></script>
   <script src="./script.js"></script>
+  <script type="module" src="./scene.js?v=brand-ui-20261204"></script>
   
 </body>
 
