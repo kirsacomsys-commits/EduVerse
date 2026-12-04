@@ -1,0 +1,45 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+coverage/
+out/
+.cache/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+.DS_Store
+Thumbs.db
+*.pid
+*.seed
+*.pid.lock
+
+# Editors and IDEs
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Temporary and system files
+*.tmp
+*.temp
+*.swp
+*~
+
+
+.vscode/
