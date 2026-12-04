@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduVerse — Management Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/logo-02.png">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+  <canvas class="scene-canvas" id="sceneCanvas" aria-hidden="true"></canvas>
+  <main class="dashboard-shell">
+    <header class="topbar">
+      <a class="brand" href="./"><img src="../assets/logo-02.png" alt=""><span><strong>EDUVERSE</strong><small>BY AIPECT</small></span></a>
+      <div class="topbar-actions"><span class="portal-status"><i></i>Secure portal</span><button id="logout" type="button">SIGN OUT</button></div>
+    </header>
+    <section class="overview">
+      <div><p class="kicker">CONTROL CENTER</p><h1 id="welcome">Welcome to EduVerse</h1><p class="welcome-copy">Manage the people, operations and services of your learning institution.</p></div>
+      <div class="account-summary"><div class="summary-item"><span class="summary-label">ROLE</span><span class="role-chip" id="role">Guest</span></div><div class="summary-item"><span class="summary-label">ACCOUNT</span><span class="summary-value" id="accountEmail">Not provided</span></div></div>
+    </section>
+    <section class="management-section">
+      <div class="section-heading"><div><p class="kicker">WORKSPACES</p><h2>Management Dashboards</h2></div><span class="module-count">13 modules</span></div>
+      <div class="management-grid">
+        <a class="management-card" href="../modules/institute/"><div class="card-icon">IN</div><div><h3>Institute Management</h3><p>Departments, faculty and institutional operations</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/attendance/"><div class="card-icon">AT</div><div><h3>Attendance Management</h3><p>Daily attendance and absence records</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/student/"><div class="card-icon">ST</div><div><h3>Student Management</h3><p>Enrollment and student academic profiles</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/course/"><div class="card-icon">CO</div><div><h3>Course Management</h3><p>Curriculum, classes and course resources</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/exam/"><div class="card-icon">EX</div><div><h3>Exam Management</h3><p>Schedules, assessments and results</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/fee/"><div class="card-icon">FE</div><div><h3>Fee Management</h3><p>Invoices, payments and outstanding balances</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/books/"><div class="card-icon">BK</div><div><h3>Books Management</h3><p>Library catalog and issue records</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/transport/"><div class="card-icon">TR</div><div><h3>Transport Management</h3><p>Buses, routes and student assignments</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/event/"><div class="card-icon">EV</div><div><h3>Event Management</h3><p>Campus events and registrations</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/user/"><div class="card-icon">US</div><div><h3>User Management</h3><p>Accounts, roles and permissions</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/device/"><div class="card-icon">DV</div><div><h3>Device Management</h3><p>Devices, inventory and maintenance</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/staff/"><div class="card-icon">SF</div><div><h3>Staff Management</h3><p>Staff profiles, duties and employment</p></div><span class="arrow">↗</span></a>
+        <a class="management-card" href="../modules/partners/"><div class="card-icon">PT</div><div><h3>Partners Management</h3><p>Organizations, partnerships and collaborations</p></div><span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="../assets/js/dashboard-controller.js"></script>
+</body>
+</html>

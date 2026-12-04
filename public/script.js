@@ -8,14 +8,14 @@
     const adminStorageKey = 'eduverse-demo-super-admin';
     const adminEmail = 'superadmin@eduverse.local';
     const roleHomePaths = {
-      super_admin: 'dashboard.html',
-      student: 'dashboard.html',
-      parent_guardian: 'dashboard.html',
-      faculty: 'dashboard.html',
-      staff: 'dashboard.html',
-      management: 'dashboard.html',
-      business_partner: 'dashboard.html',
-      guest: 'dashboard.html'
+      super_admin: 'dashboard/',
+      student: 'dashboard/',
+      parent_guardian: 'dashboard/',
+      faculty: 'dashboard/',
+      staff: 'dashboard/',
+      management: 'dashboard/',
+      business_partner: 'dashboard/',
+      guest: 'dashboard/'
     };
     let mode = 'login';
     let hasNewAdminCredentials = false;
