@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b1b">
+  <title>EduVerse by Aipect</title>
+  <link rel="stylesheet" href="./styles.css">
+ 
+</head>
+
+<body>
+  <div class="ambient"></div>
+  <main class="shell">
+    <section class="visual" aria-label="AIPECT visual identity">
+      <div class="orbit">
+        <div class="arc"></div>
+        <div class="arc two"></div>
+      </div>
+      <div class="core">
+        <div class="logo">AIPECT<small>EDUVERSE</small></div>
+      </div>
+      <div class="visual-copy">
+        <h2>ENTER THE NEXT DIMENSION</h2>
+        <p>A smarter learning universe. Secure access to your digital campus.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">AIPECT / SECURE PORTAL</div>
+      <h1 id="heading">Login</h1>
+      <p class="sub" id="subtitle">Sign in to continue to your EduVerse.</p>
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">LOGIN</button>
+        <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">SIGN UP</button>
+      </div>
+      <section class="setup-card" id="adminSetupNotice" aria-live="polite" hidden>
+        <strong>Temporary Super Admin credentials created</strong>
+        <p>Save these credentials now. They are shown only during this browser's first setup.</p>
+        <dl>
+          <dt>Email</dt><dd id="generatedAdminEmail"></dd>
+          <dt>Password</dt><dd id="generatedAdminPassword"></dd>
+        </dl>
+      </section>
+      <form id="accessForm" novalidate>
+        <div class="field hidden" id="nameField"><label for="fullname">FULL NAME</label><input id="fullname"
+            name="fullname" autocomplete="name" placeholder="Your full name"></div>
+        <div class="field hidden" id="roleField">
+          <label for="role">MAIN ROLE</label>
+          <select id="role" name="role" required>
+            <option value="" selected disabled>Select your main role</option>
+            <option value="student">Student</option>
+            <option value="parent_guardian">Parent / Guardian</option>
+            <option value="faculty">Faculty</option>
+            <option value="staff">Staff</option>
+            <option value="management">Management</option>
+            <option value="business_partner">Business Partner</option>
+            <option value="guest">Guest</option>
+          </select>
+          <p class="role-hint">Choose your main role. Only matching designations will appear. Department details can be
+            added later if needed.</p>
+        </div>
+        <div class="field hidden" id="subroleField">
+          <label for="subrole">SUBROLE / DESIGNATION</label>
+          <select id="subrole" name="subrole" required disabled>
+            <option value="">Select your main role first</option>
+          </select>
+        </div>
+        <p class="role-hint hidden" id="roleHint" aria-live="polite"></p>
+        <div class="field"><label for="email">USERNAME</label><input id="email" name="email" type="email"
+            autocomplete="email" placeholder="Username" required></div>
+        <div class="field"><label for="password">PASSWORD</label>
+          <div class="input-wrap"><input id="password" name="password" type="password" autocomplete="current-password"
+              placeholder="Enter your password" minlength="6" required><button class="toggle-pass" id="togglePass"
+              type="button">SHOW</button></div>
+        </div>
+        <div class="field hidden" id="confirmField"><label for="confirm">CONFIRM PASSWORD</label><input id="confirm"
+            name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
+        <div class="row" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> Remember
+            me</label><a href="#" id="forgot">Forgot password?</a></div>
+        <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </form>
+      <div class="foot">DEMO ACCESS · CONNECT BACKEND AUTHENTICATION BEFORE PRODUCTION</div>
+    </section>
+  </main>
+  <script src="./script.js"></script>
+  
+</body>
+
+</html>
