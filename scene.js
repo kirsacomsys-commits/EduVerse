@@ -78,47 +78,6 @@ import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
       rightMountain.position.z = -13;
       scene.add(rightMountain);
 
-      const cube = new THREE.Group();
-      const cubeFace = new THREE.Mesh(
-        new THREE.BoxGeometry(2.8, 2.8, 2.8),
-        new THREE.MeshBasicMaterial({
-          color: 0x473b91,
-          transparent: true,
-          opacity: 0.23
-        })
-      );
-      cube.add(cubeFace);
-      const cubeEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(2.82, 2.82, 2.82)),
-        new THREE.LineBasicMaterial({ color: 0xe94b98, transparent: true, opacity: 0.96 })
-      );
-      cube.add(cubeEdges);
-      const innerCube = new THREE.LineSegments(
-        new THREE.EdgesGeometry(new THREE.BoxGeometry(1.7, 1.7, 1.7)),
-        new THREE.LineBasicMaterial({ color: 0x4b8be8, transparent: true, opacity: 0.78 })
-      );
-      cube.add(innerCube);
-
-      const glowCanvas = document.createElement('canvas');
-      glowCanvas.width = 128;
-      glowCanvas.height = 128;
-      const glowContext = glowCanvas.getContext('2d');
-      const glow = glowContext.createRadialGradient(64, 64, 2, 64, 64, 64);
-      glow.addColorStop(0, 'rgba(233, 75, 152, 0.5)');
-      glow.addColorStop(1, 'rgba(75, 139, 232, 0)');
-      glowContext.fillStyle = glow;
-      glowContext.fillRect(0, 0, 128, 128);
-      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: new THREE.CanvasTexture(glowCanvas),
-        transparent: true,
-        depthWrite: false,
-        opacity: 0.8
-      }));
-      halo.scale.set(8, 8, 1);
-      cube.add(halo);
-      cube.position.set(-2.7, 2.45, -1.5);
-      scene.add(cube);
-
       const starPositions = new Float32Array(1800 * 3);
       for (let i = 0; i < starPositions.length; i += 3) {
         starPositions[i] = (Math.random() - 0.5) * 58;
@@ -144,17 +103,12 @@ import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js')
         const height = window.innerHeight;
         camera.aspect = width / height;
         camera.lookAt(0, 1.15, 0);
-        cube.position.x = width < 760 ? 2.1 : -2.7;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height, false);
       }
 
       function render(time = 0) {
         waterUniforms.uTime.value = reducedMotion ? 0 : time * 0.001;
-        cube.rotation.x = reducedMotion ? 0.12 : Math.sin(time * 0.0003) * 0.12;
-        cube.rotation.y = reducedMotion ? 0.35 : time * 0.00022;
-        const restingHeight = window.innerWidth < 760 ? 4.1 : 2.45;
-        cube.position.y = restingHeight + (reducedMotion ? 0 : Math.sin(time * 0.0007) * 0.12);
         renderer.render(scene, camera);
       }
 
