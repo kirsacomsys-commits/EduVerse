@@ -136,21 +136,11 @@
       animation: pulse 2.7s ease-out infinite
     }
 
-    .logo {
-      font-size: 35px;
-      font-weight: 800;
-      letter-spacing: 5px;
-      color: #dffcff;
-      text-shadow: 0 0 18px var(--cyan)
-    }
-
-    .logo small {
-      display: block;
-      text-align: center;
-      font-size: 9px;
-      letter-spacing: 4px;
-      color: var(--cyan);
-      margin-top: 9px
+    .brand-logo {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 50%
     }
 
     .visual-copy {
