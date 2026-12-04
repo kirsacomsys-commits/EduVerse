@@ -75,6 +75,8 @@
       <button id="logout" type="button">SIGN OUT</button>
     </footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="./supabase-config.js"></script>
   <script>
     const role = sessionStorage.getItem('eduverse-demo-role') || localStorage.getItem('eduverse-demo-role') || 'guest';
     const email = sessionStorage.getItem('eduverse-demo-user-email') || localStorage.getItem('eduverse-demo-user-email') || '';

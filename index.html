@@ -36,7 +36,7 @@
       <div class="eyebrow">EDUVERSE BY AIPECT / SECURE PORTAL</div>
       <h1 id="heading">Login</h1>
       <p class="sub" id="subtitle">Sign in to continue to your EduVerse.</p>
-      <div class="tabs" role="tablist" aria-label="Account access">
+      <div class="tabs" id="accessTabs" role="tablist" aria-label="Account access">
         <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">LOGIN</button>
         <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">SIGN UP</button>
       </div>
@@ -82,7 +82,7 @@
               placeholder="Enter your password" minlength="6" required><button class="toggle-pass" id="togglePass"
               type="button">SHOW</button></div>
         </div>
-        <div class="field hidden" id="confirmField"><label for="confirm">CONFIRM PASSWORD</label><input id="confirm"
+        <div class="field hidden" id="confirmField"><label for="confirm" id="confirmLabel">CONFIRM PASSWORD</label><input id="confirm"
             name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
         <div class="row" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> Remember
             me</label><a href="#" id="forgot">Forgot password?</a></div>
@@ -94,7 +94,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="./supabase-config.js"></script>
-  <script src="./script.js"></script>
+  <script src="./script.js?v=admin-password-reset-20261204"></script>
   <script type="module" src="./scene.js?v=brand-ui-20261204"></script>
 
 </body>

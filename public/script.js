@@ -87,18 +87,49 @@
         return null;
       });
     function setMode(next) {
-      mode = next; const signup = mode === 'signup';
-      $('adminSetupNotice').hidden = signup || !hasNewAdminCredentials;
-      $('loginTab').classList.toggle('active', !signup); $('signupTab').classList.toggle('active', signup);
-      $('loginTab').setAttribute('aria-selected', String(!signup)); $('signupTab').setAttribute('aria-selected', String(signup));
-      $('heading').textContent = signup ? 'Create your account' : 'Login';
-      $('subtitle').textContent = signup ? 'Join the EduVerse learning experience.' : 'Sign in to continue to your EduVerse.';
-      $('nameField').classList.toggle('hidden', !signup); $('roleField').classList.toggle('hidden', !signup); $('subroleField').classList.toggle('hidden', !signup); $('confirmField').classList.toggle('hidden', !signup); if (signup) { $('subroleField').classList.add('hidden'); $('roleHint').classList.add('hidden'); $('subrole').replaceChildren(new Option('Select your main role first', '')); $('subrole').disabled = true; $('role').value = ''; }
-      $('loginOptions').classList.toggle('hidden', signup); $('submitBtn').textContent = signup ? 'CREATE ACCOUNT' : 'SIGN IN';
-      $('password').autocomplete = signup ? 'new-password' : 'current-password'; $('notice').textContent = '';
+      mode = next;
+      const signup = mode === 'signup';
+      const resetting = mode === 'reset';
+      const login = !signup && !resetting;
+      $('adminSetupNotice').hidden = signup || resetting || !hasNewAdminCredentials;
+      $('accessTabs').classList.toggle('hidden', resetting);
+      $('loginTab').classList.toggle('active', login);
+      $('signupTab').classList.toggle('active', signup);
+      $('loginTab').setAttribute('aria-selected', String(login));
+      $('signupTab').setAttribute('aria-selected', String(signup));
+      $('heading').textContent = signup ? 'Create your account' : resetting ? 'Choose a new password' : 'Login';
+      $('subtitle').textContent = signup
+        ? 'Join the EduVerse learning experience.'
+        : resetting
+          ? 'Create a new password for your EduVerse account.'
+          : 'Sign in to continue to your EduVerse.';
+      $('nameField').classList.toggle('hidden', !signup);
+      $('roleField').classList.toggle('hidden', !signup);
+      $('subroleField').classList.toggle('hidden', !signup);
+      $('confirmField').classList.toggle('hidden', !signup && !resetting);
+      $('confirmLabel').textContent = resetting ? 'CONFIRM NEW PASSWORD' : 'CONFIRM PASSWORD';
+      if (signup) {
+        $('subroleField').classList.add('hidden');
+        $('roleHint').classList.add('hidden');
+        $('subrole').replaceChildren(new Option('Select your main role first', ''));
+        $('subrole').disabled = true;
+        $('role').value = '';
+      }
+      $('loginOptions').classList.toggle('hidden', signup || resetting);
+      $('submitBtn').textContent = signup ? 'CREATE ACCOUNT' : resetting ? 'UPDATE PASSWORD' : 'SIGN IN';
+      $('password').autocomplete = signup || resetting ? 'new-password' : 'current-password';
+      $('notice').textContent = '';
     }
     $('loginTab').addEventListener('click', () => setMode('login'));
     $('signupTab').addEventListener('click', () => setMode('signup'));
+    if (window.eduVerseSupabase) {
+      window.eduVerseSupabase.auth.onAuthStateChange((event, session) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          if (session?.user?.email) $('email').value = session.user.email;
+          setMode('reset');
+        }
+      });
+    }
     $('togglePass').addEventListener('click', () => { const p = $('password'); p.type = p.type === 'password' ? 'text' : 'password'; $('togglePass').textContent = p.type === 'password' ? 'SHOW' : 'HIDE'; });
     const roleOptions = {
       student: ['Regular Student', 'Online Student', 'Research Student', 'Internee'],
@@ -150,6 +181,24 @@
     $('forgot').addEventListener('click', async e => {
       e.preventDefault();
       $('notice').textContent = '';
+      const recoveryEmail = $('email').value.trim();
+      if (window.eduVerseSupabase && recoveryEmail.toLowerCase() !== adminEmail) {
+        if (!recoveryEmail || !$('email').checkValidity()) {
+          $('notice').textContent = 'Enter your account email address first.';
+          $('email').focus();
+          return;
+        }
+        try {
+          const { error } = await window.eduVerseSupabase.auth.resetPasswordForEmail(recoveryEmail, {
+            redirectTo: `${window.location.origin}/`
+          });
+          if (error) throw error;
+          $('notice').textContent = 'If that account exists, password reset instructions have been sent to its email address.';
+        } catch (error) {
+          $('notice').textContent = `Could not send password reset instructions: ${error.message}`;
+        }
+        return;
+      }
       try {
         if (!(activeSuperAdmin || await superAdminSetup)) return;
         await generateAndSaveAdminCredentials();
@@ -165,6 +214,28 @@
       const email = $('email').value.trim(), password = $('password').value;
       if (!email || !$('email').checkValidity()) { $('notice').textContent = 'Please enter a valid email address.'; $('email').focus(); return; }
       if (password.length < 6) { $('notice').textContent = 'Password must be at least 6 characters.'; $('password').focus(); return; }
+      if (mode === 'reset') {
+        if (password !== $('confirm').value) {
+          $('notice').textContent = 'Passwords do not match.';
+          $('confirm').focus();
+          return;
+        }
+        const { error } = await window.eduVerseSupabase.auth.updateUser({ password });
+        if (error) {
+          $('notice').textContent = `Could not update your password: ${error.message}`;
+          return;
+        }
+        const { error: signOutError } = await window.eduVerseSupabase.auth.signOut();
+        if (signOutError) {
+          $('notice').textContent = `Password updated, but sign-out failed: ${signOutError.message}`;
+          return;
+        }
+        $('password').value = '';
+        $('confirm').value = '';
+        setMode('login');
+        $('notice').textContent = 'Password updated. Sign in with your new password.';
+        return;
+      }
       if (mode === 'signup') {
         if (!$('fullname').value.trim()) { $('notice').textContent = 'Please enter your full name.'; $('fullname').focus(); return; }
         if (password !== $('confirm').value) { $('notice').textContent = 'Passwords do not match.'; $('confirm').focus(); return; }

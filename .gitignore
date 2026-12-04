@@ -13,7 +13,7 @@ build/
 coverage/
 out/
 .cache/
-.firebase/
+.firebase
 
 # Logs
 *.log
