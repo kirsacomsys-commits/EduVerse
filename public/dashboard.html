@@ -28,6 +28,14 @@
     .kicker { margin: 0 0 12px; color: var(--amber); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
     h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
     .welcome-copy { max-width: 500px; margin: 14px 0 0; color: var(--muted); line-height: 1.65; }
+    .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+    .management-card { display: block; min-height: 145px; padding: 20px; border: 1px solid rgba(140, 157, 197, .18); border-radius: 14px; background: rgba(5, 9, 21, .44); color: inherit; text-decoration: none; transition: transform .2s, border-color .2s, background .2s; }
+    .management-card:hover { transform: translateY(-3px); border-color: rgba(75, 139, 232, .55); background: rgba(12, 25, 51, .78); }
+    .management-card:first-child { grid-column: 1 / -1; }
+    .card-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 15px; border-radius: 10px; background: linear-gradient(135deg, rgba(75, 139, 232, .28), rgba(233, 75, 152, .22)); color: #dbeaff; font-size: 18px; font-weight: 800; }
+    .management-card h2 { margin: 0 0 7px; font-size: 16px; }
+    .management-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .management-card span { display: inline-block; margin-top: 12px; color: #83b4ff; font-size: 11px; font-weight: 750; letter-spacing: .08em; }
     .account-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
     .summary-item { min-width: 0; padding: 18px; border: 1px solid rgba(140, 157, 197, .18); border-radius: 14px; background: rgba(5, 9, 21, .4); }
     .summary-label { display: block; margin-bottom: 9px; color: #939fb6; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
@@ -40,6 +48,8 @@
     @media (max-width: 560px) {
       .secure-label { display: none; }
       .account-summary { grid-template-columns: 1fr; }
+      .management-grid { grid-template-columns: 1fr; }
+      .management-card:first-child { grid-column: auto; }
       .card-footer { align-items: flex-start; flex-direction: column; }
     }
   </style>
@@ -69,6 +79,13 @@
         <span class="summary-label">EMAIL ADDRESS</span>
         <span class="summary-value" id="accountEmail"></span>
       </div>
+    </section>
+    <section class="management-grid" aria-label="Management dashboards">
+      <a class="management-card" href="institute-management.html"><div class="card-icon">I</div><h2>Institute Management</h2><p>Manage departments, staff, academic structure and institutional settings.</p><span>OPEN DASHBOARD →</span></a>
+      <a class="management-card" href="attendance-management.html"><div class="card-icon">A</div><h2>Attendance Management</h2><p>Track daily attendance, absences and class participation.</p><span>OPEN DASHBOARD →</span></a>
+      <a class="management-card" href="student-management.html"><div class="card-icon">S</div><h2>Student Management</h2><p>View student records, enrollment status and academic profiles.</p><span>OPEN DASHBOARD →</span></a>
+      <a class="management-card" href="course-management.html"><div class="card-icon">C</div><h2>Course Management</h2><p>Create courses, organize classes and manage the curriculum.</p><span>OPEN DASHBOARD →</span></a>
+      <a class="management-card" href="exam-management.html"><div class="card-icon">E</div><h2>Exam Management</h2><p>Schedule examinations, manage assessments and publish results.</p><span>OPEN DASHBOARD →</span></a>
     </section>
     <footer class="card-footer">
       <p>EduVerse by Aipect · Secure learning portal</p>
