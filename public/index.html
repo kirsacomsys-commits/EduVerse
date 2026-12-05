@@ -40,14 +40,6 @@
         <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">LOGIN</button>
         <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">SIGN UP</button>
       </div>
-      <section class="setup-card" id="adminSetupNotice" aria-live="polite" hidden>
-        <strong>Temporary Super Admin credentials created</strong>
-        <p>Save these credentials now. They are shown only during this browser's first setup.</p>
-        <dl>
-          <dt>Email</dt><dd id="generatedAdminEmail"></dd>
-          <dt>Password</dt><dd id="generatedAdminPassword"></dd>
-        </dl>
-      </section>
       <form id="accessForm" novalidate>
         <div class="field hidden" id="nameField"><label for="fullname">FULL NAME</label><input id="fullname"
             name="fullname" autocomplete="name" placeholder="Your full name"></div>
@@ -90,9 +82,7 @@
       <div class="foot">SECURE ACCOUNT ACCESS · EDUVERSE BY AIPECT</div>
     </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="./supabase-config.js"></script>
-  <script src="./script.js?v=admin-password-reset-20261204"></script>
+  <script type="module" src="./script.js?v=firebase-auth-v1"></script>
   <script type="module" src="./scene.js?v=brand-ui-20261204"></script>
   
 </body>

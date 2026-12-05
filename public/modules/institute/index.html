@@ -16,7 +16,7 @@
       </div>
       <div class="actions">
         <a href="../../dashboard/">← Dashboard</a>
-        <button class="primary" id="addItem" type="button">Add Domain</button>
+        <button class="primary" id="addItem" type="button">Add Item</button>
       </div>
     </header>
 
@@ -24,26 +24,42 @@
       <div>
         <p class="kicker">INSTITUTE STRUCTURE</p>
         <h1>Institute Management</h1>
-        <p>Organize domains, campuses and academic tracks for your institution.</p>
+        <p>Manage campus locations, technology domains, academics, trade groups and career tracks.</p>
       </div>
     </section>
 
     <nav class="tabs" aria-label="Institute management sections" role="tablist">
-      <button class="tab active" id="domainTab" type="button" role="tab" aria-selected="true" aria-controls="domainPanel" data-tab="domain">Domain</button>
+      <button class="tab active" id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel" data-tab="overview">Overview</button>
       <button class="tab" id="campusTab" type="button" role="tab" aria-selected="false" aria-controls="campusPanel" data-tab="campus">Campus</button>
-      <button class="tab" id="tracksTab" type="button" role="tab" aria-selected="false" aria-controls="tracksPanel" data-tab="tracks">Tracks</button>
+      <button class="tab" id="domainTab" type="button" role="tab" aria-selected="false" aria-controls="domainPanel" data-tab="domain">Tech Domains</button>
+      <button class="tab" id="academicsTab" type="button" role="tab" aria-selected="false" aria-controls="academicsPanel" data-tab="academics">Academics</button>
+      <button class="tab" id="tradeTab" type="button" role="tab" aria-selected="false" aria-controls="tradePanel" data-tab="trade">Trade Group</button>
+      <button class="tab" id="tracksTab" type="button" role="tab" aria-selected="false" aria-controls="tracksPanel" data-tab="tracks">Career Tracks</button>
     </nav>
 
-    <section class="tab-panel active" id="domainPanel" role="tabpanel" aria-labelledby="domainTab" data-panel="domain">
+    <section class="tab-panel active" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" data-panel="overview">
       <div class="section-toolbar">
-        <div><h2>Academic Domains</h2><p>Learning areas managed by this institute</p></div>
+        <div><h2>Institute Overview</h2><p>A summary of the institute's campuses and learning pathways</p></div>
+      </div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">CA</div><div><h3>Campus</h3><p>3 physical and online locations</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">TD</div><div><h3>Tech Domains</h3><p>4 technology fields</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">AC</div><div><h3>Academics</h3><p>Programs, curriculum and academic terms</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">TG</div><div><h3>Trade Groups</h3><p>4 groups of technical and vocational trades</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">CT</div><div><h3>Career Tracks</h3><p>4 professional pathways</p></div><span class="status active-status">Active</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="domainPanel" role="tabpanel" aria-labelledby="domainTab" data-panel="domain" hidden>
+      <div class="section-toolbar">
+        <div><h2>Tech Domains</h2><p>Technology fields managed by this institute</p></div>
         <span class="count-badge">4 domains</span>
       </div>
       <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">ST</div><div><h3>Science & Technology</h3><p>12 departments · 24 tracks</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">BS</div><div><h3>Business Studies</h3><p>8 departments · 14 tracks</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">AH</div><div><h3>Arts & Humanities</h3><p>6 departments · 10 tracks</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">HE</div><div><h3>Health Sciences</h3><p>5 departments · 9 tracks</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">SC</div><div><h3>Software & Computing</h3><p>Software engineering and application development</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">DA</div><div><h3>Data & Artificial Intelligence</h3><p>Data science, machine learning and AI</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">NC</div><div><h3>Networks & Cybersecurity</h3><p>Infrastructure, networking and information security</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">EE</div><div><h3>Engineering & Electronics</h3><p>Hardware, systems engineering and embedded technology</p></div><span class="status active-status">Active</span></article>
       </div>
     </section>
 
@@ -61,14 +77,37 @@
 
     <section class="tab-panel" id="tracksPanel" role="tabpanel" aria-labelledby="tracksTab" data-panel="tracks" hidden>
       <div class="section-toolbar">
-        <div><h2>Academic Tracks</h2><p>Programs and pathways available to students</p></div>
-        <span class="count-badge">12 tracks</span>
+        <div><h2>Career Tracks</h2><p>Professional pathways learners can pursue</p></div>
+        <span class="count-badge">4 career tracks</span>
       </div>
       <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">UG</div><div><h3>Undergraduate</h3><p>Bachelor pathways · 48 programs</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">PG</div><div><h3>Postgraduate</h3><p>Master and doctoral pathways · 22 programs</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">OC</div><div><h3>Online Certificate</h3><p>Short and professional certificates · 18 programs</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">VT</div><div><h3>Vocational Training</h3><p>Industry and technical programs · 16 programs</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">SD</div><div><h3>Software Developer</h3><p>Build and maintain software applications</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">DS</div><div><h3>Data Scientist</h3><p>Analyze data and develop predictive models</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">CS</div><div><h3>Cybersecurity Analyst</h3><p>Protect systems, networks and information</p></div><span class="status active-status">Active</span></article>
+        <article class="entity-card"><div class="entity-icon">NE</div><div><h3>Network Engineer</h3><p>Design and operate secure network systems</p></div><span class="status active-status">Active</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="academicsPanel" role="tabpanel" aria-labelledby="academicsTab" data-panel="academics" hidden>
+      <div class="section-toolbar">
+        <div><h2>Academics</h2><p>Academic programs, curriculum planning and term schedules</p></div>
+      </div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">PR</div><div><h3>Programs</h3><p>Manage qualifications and study pathways</p></div><span class="status active-status">Available</span></article>
+        <article class="entity-card"><div class="entity-icon">CU</div><div><h3>Curriculum</h3><p>Organize courses and learning requirements</p></div><span class="status active-status">Available</span></article>
+        <article class="entity-card"><div class="entity-icon">TM</div><div><h3>Academic Terms</h3><p>Plan terms, dates and academic schedules</p></div><span class="status active-status">Available</span></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tradePanel" role="tabpanel" aria-labelledby="tradeTab" data-panel="trade" hidden>
+      <div class="section-toolbar">
+        <div><h2>Trade Groups</h2><p>Groups that organize related technical and vocational trades</p></div>
+      </div>
+      <div class="entity-grid">
+        <article class="entity-card"><div class="entity-icon">CB</div><div><h3>Construction & Building</h3><p>Carpentry, masonry and site operations</p></div><span class="status active-status">Available</span></article>
+        <article class="entity-card"><div class="entity-icon">EE</div><div><h3>Electrical & Energy</h3><p>Electrical installation, power and renewable energy</p></div><span class="status active-status">Available</span></article>
+        <article class="entity-card"><div class="entity-icon">AM</div><div><h3>Automotive & Mechanical</h3><p>Vehicle service, repair and mechanical systems</p></div><span class="status active-status">Available</span></article>
+        <article class="entity-card"><div class="entity-icon">HH</div><div><h3>Hospitality & Culinary</h3><p>Food preparation, catering and hospitality</p></div><span class="status active-status">Available</span></article>
       </div>
     </section>
   </main>

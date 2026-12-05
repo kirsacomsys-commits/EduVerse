@@ -1,1 +1,165 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>User Management — EduVerse</title><link rel="stylesheet" href="../../assets/css/management.css"></head><body><main class="shell"><header class="topbar"><div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>User Management</small></div></div><div class="actions"><a href="../../dashboard/">← Dashboard</a><a class="primary" href="#">Add User</a></div></header><section class="heading"><h1>User Management</h1><p>Account access, roles, approvals and permissions.</p></section><section class="stats"><div class="stat"><span>ACTIVE USERS</span><strong>1,284</strong><small>Accounts</small></div><div class="stat"><span>PENDING</span><strong>12</strong><small>Approvals</small></div><div class="stat"><span>ROLES</span><strong>8</strong><small>Configured</small></div><div class="stat"><span>ADMINS</span><strong>6</strong><small>Authorized</small></div></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b17">
+  <title>User Management — EduVerse</title>
+  <link rel="icon" type="image/png" href="../../assets/logo-02.png">
+  <link rel="stylesheet" href="../../assets/css/management.css">
+  <link rel="stylesheet" href="../../assets/css/user-management.css">
+</head>
+<body>
+  <main class="shell user-shell">
+    <nav class="route-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../dashboard/">Dashboard</a><span>/</span><strong>User Management</strong>
+    </nav>
+
+    <header class="topbar">
+      <a class="brand" href="../../dashboard/">
+        <img src="../../assets/logo-02.png" alt="">
+        <span><strong>EDUVERSE BY AIPECT</strong><small>Identity &amp; access</small></span>
+      </a>
+      <div class="user-topbar-actions">
+        <span class="user-account" id="accountLabel">Checking access…</span>
+        <a class="dashboard-link" href="../../dashboard/">← Dashboard</a>
+      </div>
+    </header>
+
+    <section class="user-heading">
+      <div>
+        <p class="kicker">IDENTITY &amp; ACCESS</p>
+        <h1>User Management</h1>
+        <p>Review account requests, manage access and keep your directory up to date.</p>
+      </div>
+      <div class="user-heading-actions">
+        <button class="user-button user-button-secondary" id="exportUsers" type="button" disabled>Export CSV</button>
+        <button class="user-button user-button-primary" id="refreshUsers" type="button" disabled>
+          <span aria-hidden="true">↻</span> Refresh
+        </button>
+      </div>
+    </section>
+
+    <div class="user-notice" id="pageNotice" role="status" aria-live="polite" hidden></div>
+
+    <section class="user-stats" aria-label="User account summary">
+      <article class="user-stat">
+        <span class="user-stat-icon" aria-hidden="true">◎</span>
+        <div><p>Total accounts</p><strong id="totalCount">—</strong><small>Profiles in the directory</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon pending-icon" aria-hidden="true">◷</span>
+        <div><p>Pending review</p><strong id="pendingCount">—</strong><small>Awaiting an access decision</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon active-icon" aria-hidden="true">✓</span>
+        <div><p>Active accounts</p><strong id="activeCount">—</strong><small>Currently able to sign in</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon suspended-icon" aria-hidden="true">⊘</span>
+        <div><p>Suspended</p><strong id="suspendedCount">—</strong><small>Access currently paused</small></div>
+      </article>
+    </section>
+
+    <section class="registration-note" aria-label="Account registration information">
+      <span class="registration-note-icon" aria-hidden="true">i</span>
+      <div>
+        <strong>New to EduVerse?</strong>
+        <p>Share the sign-up link with the person. Their request will appear here as pending after they register.</p>
+      </div>
+      <button class="user-button user-button-secondary" id="copySignupLink" type="button" disabled>Copy sign-up link</button>
+    </section>
+
+    <section class="user-directory panel" aria-labelledby="directoryTitle">
+      <div class="directory-header">
+        <div>
+          <p class="kicker">ACCOUNT DIRECTORY</p>
+          <h2 id="directoryTitle">All users</h2>
+          <p id="directoryDescription">Review profiles and account access.</p>
+        </div>
+        <span class="count-badge" id="resultCount">Loading…</span>
+      </div>
+
+      <div class="user-filter-bar">
+        <label class="user-search">
+          <span aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search users</span>
+          <input id="userSearch" type="search" placeholder="Search name, email or designation" autocomplete="off" disabled>
+        </label>
+        <label class="user-filter">
+          <span class="visually-hidden">Filter by role</span>
+          <select id="roleFilter" disabled>
+            <option value="">All roles</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="status-tabs" role="group" aria-label="Quick filter by account status">
+        <button class="status-tab selected" type="button" data-quick-status="" aria-pressed="true">All <span id="allTabCount">0</span></button>
+        <button class="status-tab" type="button" data-quick-status="pending" aria-pressed="false">Pending <span id="pendingTabCount">0</span></button>
+        <button class="status-tab" type="button" data-quick-status="active" aria-pressed="false">Active <span id="activeTabCount">0</span></button>
+        <button class="status-tab" type="button" data-quick-status="suspended" aria-pressed="false">Suspended <span id="suspendedTabCount">0</span></button>
+      </div>
+
+      <div class="user-table-wrap" id="tableWrap">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th scope="col">User</th>
+              <th scope="col">Role &amp; designation</th>
+              <th scope="col">Status</th>
+              <th scope="col">Joined</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="userRows">
+            <tr><td class="table-message" colspan="5"><span class="loading-indicator" aria-hidden="true"></span>Loading accounts securely…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="directory-footer">
+        <span id="lastUpdated">Connect to the secure directory to continue.</span>
+        <button class="text-button" id="clearFilters" type="button" disabled>Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="user-dialog" id="userDialog" aria-labelledby="dialogTitle">
+    <form id="userForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="kicker">ACCOUNT DETAILS</p>
+          <h2 id="dialogTitle">Manage user</h2>
+        </div>
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-profile">
+        <span class="user-avatar dialog-avatar" id="dialogAvatar" aria-hidden="true">U</span>
+        <div><strong id="dialogName">User</strong><span id="dialogEmail"></span></div>
+      </div>
+      <dl class="profile-metadata">
+        <div><dt>User ID</dt><dd id="dialogUid"></dd></div>
+        <div><dt>Joined</dt><dd id="dialogJoined"></dd></div>
+      </dl>
+      <div class="dialog-fields">
+        <label for="dialogRole">Account role</label>
+        <select id="dialogRole" required></select>
+        <label for="dialogStatus">Account status</label>
+        <select id="dialogStatus" required>
+          <option value="pending">Pending review</option>
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+        </select>
+        <p class="dialog-help" id="dialogHelp">Active users can sign in. Pending and suspended accounts cannot access the portal.</p>
+      </div>
+      <div class="dialog-notice" id="dialogNotice" role="status" aria-live="polite" hidden></div>
+      <div class="dialog-actions">
+        <button class="user-button user-button-secondary" id="cancelDialog" type="button">Cancel</button>
+        <button class="user-button user-button-primary" id="saveUser" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../../assets/js/user-controller.js"></script>
+</body>
+</html>

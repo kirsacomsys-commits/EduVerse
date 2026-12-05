@@ -16,9 +16,12 @@ function activateTab(tabName) {
   });
 
   const labels = {
-    domain: 'Add Domain',
+    overview: 'Add Item',
+    domain: 'Add Tech Domain',
     campus: 'Add Campus',
-    tracks: 'Add Track'
+    tracks: 'Add Career Track',
+    academics: 'Add Academic Program',
+    trade: 'Add Trade Group'
   };
   addButton.textContent = labels[tabName];
 }
