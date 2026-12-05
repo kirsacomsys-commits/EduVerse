@@ -100,6 +100,11 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    match /instituteEntities/{entityId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

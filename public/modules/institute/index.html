@@ -3,114 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070b17">
   <title>Institute Management — EduVerse</title>
   <link rel="icon" type="image/png" href="../../assets/logo-02.png">
   <link rel="stylesheet" href="../../assets/css/management.css">
+  <link rel="stylesheet" href="../../assets/css/institute-management.css">
 </head>
 <body>
-  <main class="shell">
+  <main class="shell institute-shell">
+    <nav class="route-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../dashboard/">Dashboard</a><span>/</span><strong>Institute Management</strong>
+    </nav>
     <header class="topbar">
-      <div class="brand">
+      <a class="brand" href="../../dashboard/">
         <img src="../../assets/logo-02.png" alt="">
-        <div><strong>EDUVERSE BY AIPECT</strong><small>Institute Management</small></div>
-      </div>
-      <div class="actions">
-        <a href="../../dashboard/">← Dashboard</a>
-        <button class="primary" id="addItem" type="button">Add Item</button>
+        <span><strong>EDUVERSE BY AIPECT</strong><small>Institution &amp; structure</small></span>
+      </a>
+      <div class="institute-top-actions">
+        <span class="account-label" id="accountLabel">Checking access…</span>
+        <a class="dashboard-link" href="../../dashboard/">← Dashboard</a>
       </div>
     </header>
 
-    <section class="heading">
+    <section class="institute-heading">
       <div>
-        <p class="kicker">INSTITUTE STRUCTURE</p>
+        <p class="kicker">INSTITUTE CONTROL CENTER</p>
         <h1>Institute Management</h1>
-        <p>Manage campus locations, technology domains, academics, trade groups and career tracks.</p>
+        <p>Manage campuses, academic domains, programs, trade groups and career pathways.</p>
+      </div>
+      <div class="heading-actions">
+        <button class="institute-button secondary" id="refreshEntities" type="button" disabled>↻ Refresh</button>
+        <button class="institute-button primary" id="addItem" type="button" disabled>+ Add Campus</button>
       </div>
     </section>
 
-    <nav class="tabs" aria-label="Institute management sections" role="tablist">
-      <button class="tab active" id="overviewTab" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel" data-tab="overview">Overview</button>
-      <button class="tab" id="campusTab" type="button" role="tab" aria-selected="false" aria-controls="campusPanel" data-tab="campus">Campus</button>
-      <button class="tab" id="domainTab" type="button" role="tab" aria-selected="false" aria-controls="domainPanel" data-tab="domain">Tech Domains</button>
-      <button class="tab" id="academicsTab" type="button" role="tab" aria-selected="false" aria-controls="academicsPanel" data-tab="academics">Academics</button>
-      <button class="tab" id="tradeTab" type="button" role="tab" aria-selected="false" aria-controls="tradePanel" data-tab="trade">Trade Group</button>
-      <button class="tab" id="tracksTab" type="button" role="tab" aria-selected="false" aria-controls="tracksPanel" data-tab="tracks">Career Tracks</button>
-    </nav>
+    <div class="institute-notice" id="pageNotice" role="status" aria-live="polite" hidden></div>
 
-    <section class="tab-panel active" id="overviewPanel" role="tabpanel" aria-labelledby="overviewTab" data-panel="overview">
-      <div class="section-toolbar">
-        <div><h2>Institute Overview</h2><p>A summary of the institute's campuses and learning pathways</p></div>
-      </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">CA</div><div><h3>Campus</h3><p>3 physical and online locations</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">TD</div><div><h3>Tech Domains</h3><p>4 technology fields</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">AC</div><div><h3>Academics</h3><p>Programs, curriculum and academic terms</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">TG</div><div><h3>Trade Groups</h3><p>4 groups of technical and vocational trades</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">CT</div><div><h3>Career Tracks</h3><p>4 professional pathways</p></div><span class="status active-status">Active</span></article>
-      </div>
+    <section class="institute-stats" id="instituteStats" aria-label="Institute summary">
+      <article><span>Campuses</span><strong id="campusCount">—</strong><small>Learning locations</small></article>
+      <article><span>Tech domains</span><strong id="domainCount">—</strong><small>Technology fields</small></article>
+      <article><span>Academics</span><strong id="academicCount">—</strong><small>Programs &amp; terms</small></article>
+      <article><span>Trade groups</span><strong id="tradeCount">—</strong><small>Vocational areas</small></article>
+      <article><span>Career tracks</span><strong id="trackCount">—</strong><small>Professional pathways</small></article>
     </section>
 
-    <section class="tab-panel" id="domainPanel" role="tabpanel" aria-labelledby="domainTab" data-panel="domain" hidden>
-      <div class="section-toolbar">
-        <div><h2>Tech Domains</h2><p>Technology fields managed by this institute</p></div>
-        <span class="count-badge">4 domains</span>
+    <section class="catalog-panel">
+      <div class="catalog-toolbar">
+        <nav class="tabs" aria-label="Institute management sections" role="tablist">
+          <button class="tab active" id="overviewTab" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+          <button class="tab" id="campusTab" type="button" role="tab" aria-selected="false" data-tab="campus">Campus</button>
+          <button class="tab" id="domainTab" type="button" role="tab" aria-selected="false" data-tab="domain">Tech Domains</button>
+          <button class="tab" id="academicsTab" type="button" role="tab" aria-selected="false" data-tab="academics">Academics</button>
+          <button class="tab" id="tradeTab" type="button" role="tab" aria-selected="false" data-tab="trade">Trade Groups</button>
+          <button class="tab" id="tracksTab" type="button" role="tab" aria-selected="false" data-tab="track">Career Tracks</button>
+        </nav>
+        <div class="catalog-filters">
+          <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="entitySearch" type="search" placeholder="Search catalog" autocomplete="off" disabled></label>
+          <label><span class="visually-hidden">Filter status</span><select id="statusFilter" disabled><option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label>
+        </div>
       </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">SC</div><div><h3>Software & Computing</h3><p>Software engineering and application development</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">DA</div><div><h3>Data & Artificial Intelligence</h3><p>Data science, machine learning and AI</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">NC</div><div><h3>Networks & Cybersecurity</h3><p>Infrastructure, networking and information security</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">EE</div><div><h3>Engineering & Electronics</h3><p>Hardware, systems engineering and embedded technology</p></div><span class="status active-status">Active</span></article>
-      </div>
-    </section>
 
-    <section class="tab-panel" id="campusPanel" role="tabpanel" aria-labelledby="campusTab" data-panel="campus" hidden>
-      <div class="section-toolbar">
-        <div><h2>Campus Network</h2><p>Physical locations and campus assignments</p></div>
-        <span class="count-badge">3 campuses</span>
-      </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">MC</div><div><h3>Main Campus</h3><p>Central campus · 620 staff</p></div><span class="status active-status">Primary</span></article>
-        <article class="entity-card"><div class="entity-icon">NC</div><div><h3>North Campus</h3><p>North district · 285 staff</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">OC</div><div><h3>Online Campus</h3><p>Virtual learning · 190 staff</p></div><span class="status active-status">Active</span></article>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="tracksPanel" role="tabpanel" aria-labelledby="tracksTab" data-panel="tracks" hidden>
-      <div class="section-toolbar">
-        <div><h2>Career Tracks</h2><p>Professional pathways learners can pursue</p></div>
-        <span class="count-badge">4 career tracks</span>
-      </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">SD</div><div><h3>Software Developer</h3><p>Build and maintain software applications</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">DS</div><div><h3>Data Scientist</h3><p>Analyze data and develop predictive models</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">CS</div><div><h3>Cybersecurity Analyst</h3><p>Protect systems, networks and information</p></div><span class="status active-status">Active</span></article>
-        <article class="entity-card"><div class="entity-icon">NE</div><div><h3>Network Engineer</h3><p>Design and operate secure network systems</p></div><span class="status active-status">Active</span></article>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="academicsPanel" role="tabpanel" aria-labelledby="academicsTab" data-panel="academics" hidden>
-      <div class="section-toolbar">
-        <div><h2>Academics</h2><p>Academic programs, curriculum planning and term schedules</p></div>
-      </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">PR</div><div><h3>Programs</h3><p>Manage qualifications and study pathways</p></div><span class="status active-status">Available</span></article>
-        <article class="entity-card"><div class="entity-icon">CU</div><div><h3>Curriculum</h3><p>Organize courses and learning requirements</p></div><span class="status active-status">Available</span></article>
-        <article class="entity-card"><div class="entity-icon">TM</div><div><h3>Academic Terms</h3><p>Plan terms, dates and academic schedules</p></div><span class="status active-status">Available</span></article>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="tradePanel" role="tabpanel" aria-labelledby="tradeTab" data-panel="trade" hidden>
-      <div class="section-toolbar">
-        <div><h2>Trade Groups</h2><p>Groups that organize related technical and vocational trades</p></div>
-      </div>
-      <div class="entity-grid">
-        <article class="entity-card"><div class="entity-icon">CB</div><div><h3>Construction & Building</h3><p>Carpentry, masonry and site operations</p></div><span class="status active-status">Available</span></article>
-        <article class="entity-card"><div class="entity-icon">EE</div><div><h3>Electrical & Energy</h3><p>Electrical installation, power and renewable energy</p></div><span class="status active-status">Available</span></article>
-        <article class="entity-card"><div class="entity-icon">AM</div><div><h3>Automotive & Mechanical</h3><p>Vehicle service, repair and mechanical systems</p></div><span class="status active-status">Available</span></article>
-        <article class="entity-card"><div class="entity-icon">HH</div><div><h3>Hospitality & Culinary</h3><p>Food preparation, catering and hospitality</p></div><span class="status active-status">Available</span></article>
+      <div class="catalog-content">
+        <section class="tab-panel active" id="overviewPanel" role="tabpanel" data-panel="overview">
+          <div class="section-toolbar"><div><h2>Institute Overview</h2><p>A live summary of the institution's structure</p></div><span class="count-badge" id="overviewCount">Loading…</span></div>
+          <div class="overview-grid" id="overviewGrid"><div class="catalog-loading">Loading institute data…</div></div>
+        </section>
+        <section class="tab-panel" id="catalogPanel" role="tabpanel" data-panel="catalog" hidden>
+          <div class="section-toolbar"><div><h2 id="catalogTitle">Campus Network</h2><p id="catalogDescription">Manage campus locations and assignments</p></div><span class="count-badge" id="catalogCount">Loading…</span></div>
+          <div class="entity-grid" id="entityGrid"><div class="catalog-loading">Loading institute data…</div></div>
+        </section>
       </div>
     </section>
   </main>
-  <script src="../../assets/js/institute-controller.js"></script>
+
+  <dialog class="entity-dialog" id="entityDialog" aria-labelledby="dialogTitle">
+    <form id="entityForm">
+      <div class="dialog-header">
+        <div><p class="kicker">INSTITUTE RECORD</p><h2 id="dialogTitle">Add campus</h2></div>
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-fields">
+        <label for="entityCategory">Section</label>
+        <select id="entityCategory" required>
+          <option value="campus">Campus</option>
+          <option value="domain">Tech Domain</option>
+          <option value="academics">Academics</option>
+          <option value="trade">Trade Group</option>
+          <option value="track">Career Track</option>
+        </select>
+        <label for="entityName">Name</label>
+        <input id="entityName" type="text" maxlength="80" required placeholder="Record name">
+        <label for="entityDescription">Description</label>
+        <textarea id="entityDescription" maxlength="240" rows="3" required placeholder="Short description"></textarea>
+        <label for="entityStatus">Status</label>
+        <select id="entityStatus" required><option value="active">Active</option><option value="inactive">Inactive</option></select>
+      </div>
+      <div class="dialog-notice" id="dialogNotice" role="status" aria-live="polite" hidden></div>
+      <div class="dialog-actions">
+        <button class="institute-button secondary" id="cancelDialog" type="button">Cancel</button>
+        <button class="institute-button primary" id="saveEntity" type="submit">Save record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../../assets/js/institute-controller.js"></script>
 </body>
 </html>
