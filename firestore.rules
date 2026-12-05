@@ -26,6 +26,77 @@ service cloud.firestore {
       ];
     }
 
+    function validAttendanceRecord(data) {
+      return data.keys().hasOnly([
+          'userId',
+          'studentName',
+          'email',
+          'date',
+          'status',
+          'campus',
+          'location',
+          'checkInAt',
+          'checkOutAt',
+          'notes',
+          'createdAt',
+          'createdBy',
+          'updatedAt',
+          'updatedBy'
+        ])
+        && data.keys().hasAll([
+          'userId',
+          'studentName',
+          'email',
+          'date',
+          'status',
+          'campus',
+          'location',
+          'checkInAt',
+          'checkOutAt',
+          'notes',
+          'createdAt',
+          'createdBy',
+          'updatedAt',
+          'updatedBy'
+        ])
+        && data.userId is string
+        && data.userId.size() > 0
+        && data.studentName is string
+        && data.studentName.size() > 0
+        && data.studentName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 254
+        && data.date is string
+        && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.status in ['present', 'late', 'absent', 'excused']
+        && data.campus is string
+        && data.campus.size() > 0
+        && data.campus.size() <= 100
+        && data.location is string
+        && data.location.size() <= 100
+        && data.notes is string
+        && data.notes.size() <= 500
+        && (data.checkInAt == null || data.checkInAt is timestamp)
+        && (data.checkOutAt == null || data.checkOutAt is timestamp)
+        && (
+          (data.status in ['present', 'late'] && data.checkInAt is timestamp)
+          || (
+            data.status in ['absent', 'excused']
+            && data.checkInAt == null
+            && data.checkOutAt == null
+          )
+        )
+        && (
+          data.checkOutAt == null
+          || (
+            data.checkInAt is timestamp
+            && data.checkOutAt > data.checkInAt
+          )
+        )
+        && data.createdBy is string
+        && data.updatedBy is string;
+    }
+
     match /admins/{userId} {
       allow read: if isOwner(userId);
       allow write: if false;
@@ -103,6 +174,68 @@ service cloud.firestore {
     match /instituteEntities/{entityId} {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
+    }
+
+    match /attendanceRecords/{recordId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && validAttendanceRecord(request.resource.data)
+        && recordId == request.resource.data.date + '_' + request.resource.data.userId
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && validAttendanceRecord(request.resource.data)
+        && recordId == request.resource.data.date + '_' + request.resource.data.userId
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.studentName == resource.data.studentName
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.date == resource.data.date
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /attendanceEvents/{eventId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly([
+          'recordId',
+          'date',
+          'userId',
+          'action',
+          'previousStatus',
+          'status',
+          'actorUid',
+          'actorName',
+          'occurredAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'recordId',
+          'date',
+          'userId',
+          'action',
+          'previousStatus',
+          'status',
+          'actorUid',
+          'actorName',
+          'occurredAt'
+        ])
+        && request.resource.data.recordId == request.resource.data.date + '_' + request.resource.data.userId
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.userId is string
+        && request.resource.data.action in ['marked', 'corrected', 'checked_out']
+        && request.resource.data.previousStatus in ['none', 'present', 'late', 'absent', 'excused']
+        && request.resource.data.status in ['present', 'late', 'absent', 'excused']
+        && request.resource.data.actorUid == request.auth.uid
+        && request.resource.data.actorName is string
+        && request.resource.data.actorName.size() <= 120
+        && request.resource.data.occurredAt == request.time;
+      allow update, delete: if false;
     }
 
     match /{document=**} {

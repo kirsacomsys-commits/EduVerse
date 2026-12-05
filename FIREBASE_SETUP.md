@@ -20,6 +20,6 @@ To approve another account, change its `users/{uid}.status` to `active` in Fireb
 
 ## Firestore rules
 
-`firestore.rules` allows a signed-in user to create only their own pending profile and (for students) initial admission request. Users can read their own profile and admission; privileged changes require an admin marker. Other collections are denied until their rules are deliberately added.
+`firestore.rules` allows a signed-in user to create only their own pending profile and (for students) initial admission request. Users can read their own profile and admission; privileged changes require an admin marker. Attendance records and their immutable audit events are restricted to administrators. Attendance records use a deterministic date-and-student document ID to prevent duplicate daily entries, validate the attendance fields and timestamps, and cannot be deleted through the client. Other collections are denied until their rules are deliberately added.
 
 The existing Supabase project and its data have not been modified. The login and dashboard entry pages no longer load the Supabase client.
