@@ -33,6 +33,7 @@
       </div>
       <div class="attendance-heading-actions">
         <button class="attendance-button secondary" id="exportAttendance" type="button" disabled>Export CSV</button>
+        <button class="attendance-button secondary" id="bulkAttendance" type="button" disabled>Bulk mark</button>
         <button class="attendance-button secondary" id="refreshAttendance" type="button" disabled>↻ Refresh</button>
         <button class="attendance-button primary" id="addAttendance" type="button" disabled>+ Record attendance</button>
       </div>
@@ -70,6 +71,7 @@
           <option value="late">Late</option>
           <option value="absent">Absent</option>
           <option value="excused">Excused</option>
+          <option value="unmarked">Unmarked</option>
         </select></label>
       </div>
       <div class="attendance-table-wrap">
@@ -130,6 +132,40 @@
       <div class="dialog-actions">
         <button class="attendance-button secondary" id="cancelDialog" type="button">Cancel</button>
         <button class="attendance-button primary" id="saveAttendance" type="submit">Save record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="attendance-dialog" id="bulkAttendanceDialog" aria-labelledby="bulkDialogTitle">
+    <form id="bulkAttendanceForm">
+      <div class="dialog-header">
+        <div><p class="kicker">ADVANCED ATTENDANCE</p><h2 id="bulkDialogTitle">Bulk mark unmarked students</h2></div>
+        <button class="dialog-close" id="closeBulkDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-fields">
+        <label for="bulkDate">Attendance date</label>
+        <input id="bulkDate" type="date" required readonly>
+        <label for="bulkStatus">Status</label>
+        <select id="bulkStatus" required>
+          <option value="present">Present</option>
+          <option value="late">Late</option>
+          <option value="absent">Absent</option>
+          <option value="excused">Excused</option>
+        </select>
+        <label for="bulkCampus">Campus</label>
+        <input id="bulkCampus" type="text" maxlength="100" list="campusOptions" required placeholder="Campus name">
+        <label for="bulkLocation">Location <span>(optional)</span></label>
+        <input id="bulkLocation" type="text" maxlength="100" placeholder="Classroom, building or online">
+        <label for="bulkCheckIn">Check-in time <span>(present or late)</span></label>
+        <input id="bulkCheckIn" type="datetime-local">
+        <label for="bulkNotes">Notes <span>(optional)</span></label>
+        <textarea id="bulkNotes" maxlength="500" rows="3" placeholder="Applied to every marked student"></textarea>
+      </div>
+      <p class="bulk-summary" id="bulkSummary">Calculating unmarked students…</p>
+      <div class="dialog-notice" id="bulkDialogNotice" role="status" aria-live="polite" hidden></div>
+      <div class="dialog-actions">
+        <button class="attendance-button secondary" id="cancelBulkDialog" type="button">Cancel</button>
+        <button class="attendance-button primary" id="saveBulkAttendance" type="submit">Mark students</button>
       </div>
     </form>
   </dialog>

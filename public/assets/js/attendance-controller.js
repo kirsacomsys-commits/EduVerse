@@ -9,6 +9,7 @@ import {
   query,
   runTransaction,
   serverTimestamp,
+  writeBatch,
   where
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
@@ -101,9 +102,9 @@ function activeFilters() {
 
 function getVisibleRecords() {
   const filters = activeFilters();
-  return records
+  const markedRecords = records
     .filter(record => !filters.campus || record.campus === filters.campus)
-    .filter(record => !filters.status || record.status === filters.status)
+    .filter(record => !filters.status || filters.status === 'unmarked' || record.status === filters.status)
     .filter(record => !filters.search || [
       record.studentName,
       record.email,
@@ -114,6 +115,24 @@ function getVisibleRecords() {
     .sort((first, second) =>
       timestampValue(second.checkInAt || second.updatedAt) -
       timestampValue(first.checkInAt || first.updatedAt));
+
+  if (filters.status !== 'unmarked') return markedRecords;
+
+  const markedIds = new Set(records.map(record => record.userId));
+  return students
+    .filter(student => !markedIds.has(student.id))
+    .filter(student => !filters.search || [
+      studentName(student),
+      student.email
+    ].join(' ').toLowerCase().includes(filters.search))
+    .map(student => ({
+      id: `unmarked_${student.id}`,
+      userId: student.id,
+      studentName: studentName(student),
+      email: student.email || '',
+      status: 'unmarked',
+      date: $('attendanceDate').value
+    }));
 }
 
 function renderStats() {
@@ -134,16 +153,20 @@ function renderRows() {
   } else {
     body.innerHTML = visible.map(record => {
       const location = [record.campus, record.location].filter(Boolean).map(escapeHtml).join(' · ');
+      const unmarked = record.status === 'unmarked';
       const checkoutAction = record.date === today && record.checkInAt && !record.checkOutAt && ['present', 'late'].includes(record.status)
         ? `<button type="button" data-checkout-id="${escapeHtml(record.id)}">Check out</button>`
         : '';
+      const recordAction = unmarked
+        ? `<button type="button" data-mark-id="${escapeHtml(record.userId)}">Mark</button>`
+        : `<button type="button" data-edit-id="${escapeHtml(record.id)}">Edit</button>`;
       return `<tr>
         <td><div class="student-cell"><strong>${escapeHtml(record.studentName || 'Unnamed student')}</strong><span>${escapeHtml(record.email || '')}</span></div></td>
         <td><span>${location || '—'}</span>${record.notes ? `<div class="secondary-cell">${escapeHtml(record.notes)}</div>` : ''}</td>
-        <td><span class="status-pill status-${escapeHtml(record.status)}">${escapeHtml(statusLabels[record.status] || 'Unknown')}</span></td>
-        <td>${formatTime(record.checkInAt)}</td>
-        <td>${formatTime(record.checkOutAt)}</td>
-        <td><div class="row-actions">${checkoutAction}<button type="button" data-edit-id="${escapeHtml(record.id)}">Edit</button></div></td>
+        <td><span class="status-pill status-${escapeHtml(record.status)}">${escapeHtml(statusLabels[record.status] || (unmarked ? 'Unmarked' : 'Unknown'))}</span></td>
+        <td>${unmarked ? '—' : formatTime(record.checkInAt)}</td>
+        <td>${unmarked ? '—' : formatTime(record.checkOutAt)}</td>
+        <td><div class="row-actions">${checkoutAction}${recordAction}</div></td>
       </tr>`;
     }).join('');
   }
@@ -175,6 +198,49 @@ function updateCheckInRequirements() {
   }
 }
 
+function updateBulkCheckInRequirements() {
+  const requiresCheckIn = ['present', 'late'].includes($('bulkStatus').value);
+  $('bulkCheckIn').required = requiresCheckIn;
+  if (!requiresCheckIn) {
+    $('bulkCheckIn').value = '';
+  } else if (!$('bulkCheckIn').value && $('bulkDate').value === today) {
+    $('bulkCheckIn').value = dateTimeInputValue(new Date());
+  }
+}
+
+function closeBulkDialog() {
+  if ($('bulkAttendanceDialog').open) $('bulkAttendanceDialog').close();
+}
+
+function unmarkedStudents() {
+  const markedIds = new Set(records.map(record => record.userId));
+  return students.filter(student => !markedIds.has(student.id));
+}
+
+function openBulkDialog() {
+  const unmarked = unmarkedStudents();
+  if (!unmarked.length) {
+    setNotice('Every active student already has an attendance record for this date.', 'success');
+    return;
+  }
+  $('bulkAttendanceForm').reset();
+  $('bulkDate').value = $('attendanceDate').value;
+  $('bulkStatus').value = 'present';
+  $('bulkCampus').value = campuses[0] || '';
+  $('bulkSummary').textContent = `${unmarked.length} active student${unmarked.length === 1 ? '' : 's'} will be marked.`;
+  setBulkDialogNotice('');
+  updateBulkCheckInRequirements();
+  $('bulkAttendanceDialog').showModal();
+  $('bulkStatus').focus();
+}
+
+function setBulkDialogNotice(message, type = '') {
+  const notice = $('bulkDialogNotice');
+  notice.textContent = message;
+  notice.className = `dialog-notice${type ? ` ${type}` : ''}`;
+  notice.hidden = !message;
+}
+
 function populateStudentOptions(selectedId = '') {
   const alreadyMarked = new Set(records.map(record => record.userId));
   const available = activeRecord
@@ -187,13 +253,13 @@ function populateStudentOptions(selectedId = '') {
   if (selectedId && available.some(student => student.id === selectedId)) $('studentSelect').value = selectedId;
 }
 
-function openDialog(record = null) {
+function openDialog(record = null, selectedStudentId = '') {
   activeRecord = record;
   setDialogNotice('');
   $('attendanceForm').reset();
   $('recordDate').value = $('attendanceDate').value;
   $('recordDate').max = today;
-  populateStudentOptions(record?.userId || '');
+  populateStudentOptions(record?.userId || selectedStudentId);
   $('dialogTitle').textContent = record ? 'Edit attendance record' : 'Record attendance';
   $('saveAttendance').textContent = record ? 'Save changes' : 'Save record';
   $('recordStatus').value = record?.status || 'present';
@@ -273,6 +339,7 @@ async function verifyAccess(user) {
   $('accountLabel').textContent = 'Administrator';
   [
     $('exportAttendance'),
+    $('bulkAttendance'),
     $('refreshAttendance'),
     $('addAttendance'),
     $('attendanceSearch'),
@@ -423,6 +490,96 @@ async function saveRecord(event) {
   }
 }
 
+async function saveBulkRecords(event) {
+  event.preventDefault();
+  if (!currentUser) return;
+
+  const date = $('bulkDate').value;
+  const status = $('bulkStatus').value;
+  const campus = $('bulkCampus').value.trim();
+  const location = $('bulkLocation').value.trim();
+  const notes = $('bulkNotes').value.trim();
+  const unmarked = unmarkedStudents();
+
+  if (!date || date > today) {
+    setBulkDialogNotice('Bulk attendance can only be recorded for today or an earlier date.', 'error');
+    return;
+  }
+  if (!campus) {
+    setBulkDialogNotice('Enter a campus before marking attendance.', 'error');
+    return;
+  }
+  if (!unmarked.length) {
+    setBulkDialogNotice('Every active student now has an attendance record for this date.', 'error');
+    return;
+  }
+
+  const checkInValue = $('bulkCheckIn').value;
+  if (['present', 'late'].includes(status) && !checkInValue) {
+    setBulkDialogNotice('A check-in time is required for present or late attendance.', 'error');
+    return;
+  }
+  const checkInDate = checkInValue ? new Date(checkInValue) : null;
+  if (checkInDate && (Number.isNaN(checkInDate.getTime()) || dateKey(checkInDate) !== date)) {
+    setBulkDialogNotice('Check-in must be a valid time on the selected attendance date.', 'error');
+    return;
+  }
+  if (checkInDate && checkInDate > new Date()) {
+    setBulkDialogNotice('Attendance times cannot be in the future.', 'error');
+    return;
+  }
+
+  const saveButton = $('saveBulkAttendance');
+  saveButton.disabled = true;
+  setBulkDialogNotice('Saving bulk attendance…', 'info');
+  try {
+    const chunkSize = 200;
+    for (let start = 0; start < unmarked.length; start += chunkSize) {
+      const batch = writeBatch(db);
+      const chunk = unmarked.slice(start, start + chunkSize);
+      chunk.forEach(student => {
+        const recordId = `${date}_${student.id}`;
+        const recordRef = doc(db, recordsCollection, recordId);
+        const eventRef = doc(collection(db, eventsCollection));
+        batch.set(recordRef, {
+          userId: student.id,
+          studentName: studentName(student).slice(0, 120),
+          email: student.email ?? '',
+          date,
+          status,
+          campus,
+          location,
+          checkInAt: checkInDate,
+          checkOutAt: null,
+          notes,
+          createdAt: serverTimestamp(),
+          createdBy: currentUser.uid,
+          updatedAt: serverTimestamp(),
+          updatedBy: currentUser.uid
+        });
+        batch.set(eventRef, {
+          recordId,
+          date,
+          userId: student.id,
+          action: 'marked',
+          previousStatus: 'none',
+          status,
+          actorUid: currentUser.uid,
+          actorName: currentUserName,
+          occurredAt: serverTimestamp()
+        });
+      });
+      await batch.commit();
+    }
+    closeBulkDialog();
+    setNotice(`Bulk attendance marked for ${unmarked.length} student${unmarked.length === 1 ? '' : 's'}.`, 'success');
+  } catch (error) {
+    setBulkDialogNotice(`Could not mark bulk attendance: ${error.message}`, 'error');
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
 async function checkOut(record) {
   if (!currentUser || !record) return;
   if (record.date !== today) {
@@ -468,6 +625,15 @@ $('addAttendance').addEventListener('click', () => {
   }
   openDialog();
 });
+$('bulkAttendance').addEventListener('click', openBulkDialog);
+$('closeBulkDialog').addEventListener('click', closeBulkDialog);
+$('cancelBulkDialog').addEventListener('click', closeBulkDialog);
+$('bulkAttendanceDialog').addEventListener('cancel', event => {
+  event.preventDefault();
+  closeBulkDialog();
+});
+$('bulkStatus').addEventListener('change', updateBulkCheckInRequirements);
+$('bulkAttendanceForm').addEventListener('submit', event => { void saveBulkRecords(event); });
 $('refreshAttendance').addEventListener('click', async () => {
   $('refreshAttendance').disabled = true;
   try {
@@ -496,6 +662,11 @@ $('attendanceDate').addEventListener('change', () => {
 $('attendanceRows').addEventListener('click', event => {
   const target = event.target;
   if (!(target instanceof Element)) return;
+  const markButton = target.closest('[data-mark-id]');
+  if (markButton) {
+    openDialog(null, markButton.dataset.markId);
+    return;
+  }
   const editButton = target.closest('[data-edit-id]');
   if (editButton) {
     const record = records.find(item => item.id === editButton.dataset.editId);
