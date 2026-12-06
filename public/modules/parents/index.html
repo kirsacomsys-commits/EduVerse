@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b17">
+  <title>Parents &amp; Guardians — EduVerse</title>
+  <link rel="icon" type="image/png" href="../../assets/logo-02.png">
+  <link rel="stylesheet" href="../../assets/css/management.css">
+  <link rel="stylesheet" href="../../assets/css/user-management.css">
+  <link rel="stylesheet" href="../../assets/css/parent-management.css">
+</head>
+<body>
+  <main class="shell user-shell parent-shell">
+    <nav class="route-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../dashboard/">Dashboard</a><span>/</span><strong>Parents &amp; Guardians</strong>
+    </nav>
+
+    <header class="topbar">
+      <a class="brand" href="../../dashboard/">
+        <img src="../../assets/logo-02.png" alt="">
+        <span><strong>EDUVERSE BY AIPECT</strong><small>Family directory</small></span>
+      </a>
+      <div class="user-topbar-actions">
+        <span class="user-account" id="accountLabel">Checking access…</span>
+        <a class="dashboard-link" href="../../dashboard/">← Dashboard</a>
+      </div>
+    </header>
+
+    <section class="user-heading">
+      <div>
+        <p class="kicker">FAMILY DIRECTORY</p>
+        <h1>Parents &amp; Guardians</h1>
+        <p>Manage parent and guardian accounts, and connect each family member to one or more students.</p>
+      </div>
+      <div class="user-heading-actions">
+        <a class="dashboard-link" href="../student/">Manage students <span aria-hidden="true">↗</span></a>
+        <a class="dashboard-link" href="../user/">Manage accounts <span aria-hidden="true">↗</span></a>
+        <button class="user-button user-button-secondary" id="exportParents" type="button" disabled>Export CSV</button>
+        <button class="user-button user-button-primary" id="refreshParents" type="button" disabled>
+          <span aria-hidden="true">↻</span> Refresh
+        </button>
+      </div>
+    </section>
+
+    <div class="user-notice" id="pageNotice" role="status" aria-live="polite" hidden></div>
+
+    <section class="user-stats" aria-label="Parent and student relationship summary">
+      <article class="user-stat">
+        <span class="user-stat-icon" aria-hidden="true">◎</span>
+        <div><p>Parent accounts</p><strong id="parentCount">—</strong><small>Profiles in the directory</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon active-icon" aria-hidden="true">↔</span>
+        <div><p>Student connections</p><strong id="connectionCount">—</strong><small>Parent-to-student links</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon" aria-hidden="true">▣</span>
+        <div><p>Students connected</p><strong id="connectedStudentCount">—</strong><small>Unique students with a contact</small></div>
+      </article>
+      <article class="user-stat">
+        <span class="user-stat-icon pending-icon" aria-hidden="true">＋</span>
+        <div><p>Students without a contact</p><strong id="unlinkedStudentCount">—</strong><small>Students with no parent link</small></div>
+      </article>
+    </section>
+
+    <section class="user-directory panel" aria-labelledby="directoryTitle">
+      <div class="directory-header">
+        <div>
+          <p class="kicker">PARENT &amp; GUARDIAN DIRECTORY</p>
+          <h2 id="directoryTitle">All parents &amp; guardians</h2>
+          <p>Choose a parent or guardian to link or manage their students.</p>
+        </div>
+        <span class="count-badge" id="resultCount">Loading…</span>
+      </div>
+
+      <div class="user-filter-bar">
+        <label class="user-search">
+          <span aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Search parent or student</span>
+          <input id="parentSearch" type="search" placeholder="Search parent, student or email" autocomplete="off" disabled>
+        </label>
+        <label class="user-filter">
+          <span class="visually-hidden">Filter by account status</span>
+          <select id="statusFilter" disabled>
+            <option value="">All account statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="user-table-wrap">
+        <table class="user-table parent-table">
+          <thead>
+            <tr>
+              <th scope="col">Parent / guardian</th>
+              <th scope="col">Account status</th>
+              <th scope="col">Linked students</th>
+              <th scope="col">Joined</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="parentRows">
+            <tr><td class="table-message" colspan="5"><span class="loading-indicator" aria-hidden="true"></span>Loading family directory securely…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="directory-footer">
+        <span id="lastUpdated">Connect to the secure directory to continue.</span>
+        <button class="text-button" id="clearFilters" type="button" disabled>Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="user-dialog parent-dialog" id="parentDialog" aria-labelledby="dialogTitle">
+    <div class="parent-dialog-content">
+      <div class="dialog-header">
+        <div>
+          <p class="kicker">FAMILY CONNECTIONS</p>
+          <h2 id="dialogTitle">Manage student links</h2>
+        </div>
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-profile">
+        <span class="user-avatar dialog-avatar" id="dialogAvatar" aria-hidden="true">P</span>
+        <div><strong id="dialogName">Parent / guardian</strong><span id="dialogEmail"></span></div>
+      </div>
+
+      <form class="parent-link-form" id="linkForm">
+        <h3>Connect a student</h3>
+        <label for="studentSelect">Student account</label>
+        <select id="studentSelect" required disabled>
+          <option value="">Select a student</option>
+        </select>
+        <label for="newRelationship">Relationship to student</label>
+        <select id="newRelationship" required>
+          <option value="parent">Parent</option>
+          <option value="guardian">Guardian</option>
+          <option value="mother">Mother</option>
+          <option value="father">Father</option>
+          <option value="step_parent">Step-parent</option>
+          <option value="foster_parent">Foster parent</option>
+          <option value="other">Other</option>
+        </select>
+        <button class="user-button user-button-primary" id="addLink" type="submit" disabled>Connect student</button>
+      </form>
+
+      <section class="linked-students" aria-labelledby="linkedStudentsTitle">
+        <div class="linked-students-heading">
+          <div><h3 id="linkedStudentsTitle">Linked students</h3><p>Each student can have more than one parent or guardian.</p></div>
+          <span class="count-badge" id="linkedCount">0 students</span>
+        </div>
+        <div class="linked-students-list" id="linkedStudentsList">
+          <p class="linked-empty">No students are linked to this account yet.</p>
+        </div>
+      </section>
+      <div class="dialog-notice" id="dialogNotice" role="status" aria-live="polite" hidden></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="../../assets/js/parent-controller.js"></script>
+</body>
+</html>

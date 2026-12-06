@@ -1,0 +1,37 @@
+.parent-shell{max-width:1280px}
+.parent-shell .user-heading{align-items:center}
+.parent-shell .user-heading-actions .dashboard-link{display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
+.parent-shell .parent-table{min-width:760px}
+.parent-student-list{display:flex;flex-wrap:wrap;gap:5px;max-width:360px}
+.parent-student-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 8px;border:1px solid rgba(117,171,255,.17);border-radius:999px;background:rgba(75,139,232,.08);color:#c3d8fb;font-size:10px}
+.parent-student-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parent-student-chip small{color:#92a4bf;font-size:9px;white-space:nowrap}
+.parent-empty-students{color:#77859d;font-size:10px}
+.parent-dialog{width:min(650px,calc(100% - 28px))}
+.parent-dialog-content{padding:22px}
+.parent-link-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0;padding:15px;border:1px solid rgba(117,171,255,.17);border-radius:11px;background:rgba(5,9,21,.35)}
+.parent-link-form h3{grid-column:1/-1;margin:0 0 3px;color:#e3eaf5;font-size:13px}
+.parent-link-form label{grid-column:1/-1;color:#aab5c9;font-size:10px;font-weight:800}
+.parent-link-form select{grid-column:1/-1;width:100%;height:39px;padding:0 10px;border:1px solid rgba(140,157,197,.2);border-radius:8px;background:#0b1120;color:#e5e9f2;font:500 12px Inter,Segoe UI,Arial,sans-serif}
+.parent-link-form select:disabled{opacity:.55}
+.parent-link-form option{background:#10182a}
+.parent-link-form .user-button{grid-column:1/-1;justify-self:end}
+.linked-students-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.linked-students-heading h3{margin:0;color:#e3eaf5;font-size:14px}
+.linked-students-heading p{margin:5px 0 0;color:#8997b0;font-size:10px}
+.linked-students-list{display:grid;gap:8px;margin-top:12px}
+.linked-student-row{display:grid;grid-template-columns:minmax(0,1fr) 145px auto auto;align-items:center;gap:8px;padding:10px;border:1px solid rgba(140,157,197,.13);border-radius:9px;background:rgba(5,9,21,.35)}
+.linked-student-identity{min-width:0}
+.linked-student-identity strong,.linked-student-identity span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linked-student-identity strong{color:#e3eaf5;font-size:11px}
+.linked-student-identity span{margin-top:4px;color:#8997b0;font-size:10px}
+.linked-student-row select{width:100%;height:32px;padding:0 7px;border:1px solid rgba(140,157,197,.18);border-radius:7px;background:#0b1120;color:#e5e9f2;font:500 10px Inter,Segoe UI,Arial,sans-serif}
+.linked-student-row select option{background:#10182a}
+.linked-action{min-height:30px;padding:6px 8px;border:1px solid rgba(140,157,197,.17);border-radius:7px;background:rgba(9,14,28,.58);color:#bed3f5;font:700 10px Inter,Segoe UI,Arial,sans-serif;cursor:pointer}
+.linked-action-remove{border-color:rgba(255,111,125,.2);color:#ffabb4}
+.linked-action:disabled{opacity:.48;cursor:not-allowed}
+.linked-empty{margin:0;padding:22px;border:1px dashed rgba(140,157,197,.18);border-radius:9px;color:#8997b0;font-size:11px;text-align:center}
+.parent-dialog .user-button:focus-visible,.linked-action:focus-visible,.linked-student-row select:focus-visible,.parent-link-form select:focus-visible{outline:2px solid #75b4ff;outline-offset:2px}
+@media(max-width:700px){.parent-shell .user-heading{align-items:flex-start}.parent-shell .user-heading-actions{align-items:stretch;flex-wrap:wrap}.parent-shell .user-heading-actions>*{flex:1}.linked-student-row{grid-template-columns:minmax(0,1fr) 120px auto}.linked-student-row .linked-action-remove{grid-column:2/-1;justify-self:end}}
+@media(max-width:480px){.parent-dialog-content{padding:17px}.parent-link-form{grid-template-columns:1fr}.linked-student-row{grid-template-columns:1fr 1fr}.linked-student-identity{grid-column:1/-1}.linked-student-row .linked-action-remove{grid-column:auto}.parent-shell .user-heading-actions .dashboard-link{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.parent-student-chip{transition:none}}

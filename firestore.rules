@@ -171,6 +171,87 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    match /parentStudentLinks/{linkId} {
+      function validParentStudentLink(data) {
+        return data.keys().hasOnly([
+            'parentId',
+            'parentName',
+            'parentEmail',
+            'studentId',
+            'studentName',
+            'studentEmail',
+            'relationship',
+            'createdAt',
+            'createdBy',
+            'updatedAt',
+            'updatedBy'
+          ])
+          && data.keys().hasAll([
+            'parentId',
+            'parentName',
+            'parentEmail',
+            'studentId',
+            'studentName',
+            'studentEmail',
+            'relationship',
+            'createdAt',
+            'createdBy',
+            'updatedAt',
+            'updatedBy'
+          ])
+          && data.parentId is string
+          && data.parentId.size() > 0
+          && data.parentName is string
+          && data.parentName.size() > 0
+          && data.parentName.size() <= 120
+          && data.parentEmail is string
+          && data.parentEmail.size() <= 254
+          && data.studentId is string
+          && data.studentId.size() > 0
+          && data.studentName is string
+          && data.studentName.size() > 0
+          && data.studentName.size() <= 120
+          && data.studentEmail is string
+          && data.studentEmail.size() <= 254
+          && data.relationship in [
+            'parent',
+            'guardian',
+            'mother',
+            'father',
+            'step_parent',
+            'foster_parent',
+            'other'
+          ]
+          && data.createdAt is timestamp
+          && data.createdBy is string
+          && data.updatedAt is timestamp
+          && data.updatedBy is string
+          && exists(/databases/$(database)/documents/users/$(data.parentId))
+          && get(/databases/$(database)/documents/users/$(data.parentId)).data.role == 'parent_guardian'
+          && exists(/databases/$(database)/documents/users/$(data.studentId))
+          && get(/databases/$(database)/documents/users/$(data.studentId)).data.role == 'student';
+      }
+
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && validParentStudentLink(request.resource.data)
+        && linkId == request.resource.data.parentId + '_' + request.resource.data.studentId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow update: if isAdmin()
+        && validParentStudentLink(request.resource.data)
+        && request.resource.data.parentId == resource.data.parentId
+        && request.resource.data.studentId == resource.data.studentId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.updatedBy == request.auth.uid;
+      allow delete: if isAdmin()
+        && linkId == resource.data.parentId + '_' + resource.data.studentId;
+    }
+
     match /instituteEntities/{entityId} {
       allow read: if signedIn();
       allow create, update, delete: if isAdmin();
