@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050b1b">
   <title>Student Management — EduVerse</title>
   <link rel="icon" type="image/png" href="../../assets/logo-02.png">
   <link rel="stylesheet" href="../../assets/css/management.css">
@@ -11,109 +12,147 @@
   <main class="shell">
     <nav class="route-breadcrumb" aria-label="Breadcrumb">
       <a href="../../dashboard/">Dashboard</a><span>/</span>
-      <strong>Student Management</strong><span>/</span><span id="routeLabel">Inquiry</span>
+      <strong>Student Management</strong><span>/</span><span id="routeLabel">Overview</span>
     </nav>
+
     <header class="topbar">
-      <div class="brand"><img src="../../assets/logo-02.png" alt=""><div><strong>EDUVERSE BY AIPECT</strong><small>Student Management</small></div></div>
-      <div class="actions"><a href="../../dashboard/">← Dashboard</a><button class="primary" id="addItem" type="button">New Inquiry</button></div>
+      <a class="brand" href="#" aria-label="EduVerse Student Management">
+        <img src="../../assets/logo-02.png" alt="EduVerse logo" onerror="this.style.display='none'">
+        <span><strong>EDUVERSE BY AIPECT</strong><small>Student Management</small></span>
+      </a>
+      <div class="actions">
+        <span class="today-chip" id="todayLabel"></span>
+        <a class="dashboard-link" href="../../dashboard/">← Dashboard</a>
+        <button class="primary" id="addItem" type="button">＋ New Inquiry</button>
+      </div>
     </header>
 
     <section class="heading">
-      <p class="kicker">STUDENT ADMISSIONS</p>
+      <p class="kicker">STUDENT ADMISSIONS & ACADEMIC OPERATIONS</p>
       <h1>Student Management</h1>
-      <p>Stage-confirmed admission records across counseling, registration, payment, admission and enrollment.</p>
+      <p>Manage the complete applicant journey — from first inquiry to confirmed enrollment — with academic planning through December 2027.</p>
     </section>
 
-    <section class="filters" aria-label="Admissions filters">
-      <label class="search-filter">Search<input id="studentSearch" type="search" placeholder="Name or application"></label>
-      <label>Campus<select id="campusFilter"><option>All Campuses</option><option>Main Campus</option><option>North Campus</option><option>Online Campus</option></select></label>
-      <label>Domain<select id="domainFilter"><option>All Domains</option><option>Science & Technology</option><option>Business Studies</option><option>Arts & Humanities</option><option>Health Sciences</option></select></label>
-      <label>Track<select id="trackFilter"><option>All Tracks</option><option>Undergraduate</option><option>Postgraduate</option><option>Online Certificate</option><option>Vocational Training</option></select></label>
-      <label>Department<select id="departmentFilter"><option>All Departments</option><option>Computer Science</option><option>Business Analytics</option><option>Engineering</option><option>Health Sciences</option></select></label>
-      <label>Status<select id="statusFilter"><option>All Statuses</option><option>Pending Approval</option><option>Approved</option></select></label>
+    <section class="stats-grid" aria-label="Admission overview">
+      <article class="metric-card"><span class="metric-icon">◎</span><span class="metric-label">Total Applicants</span><strong id="statTotal">0</strong><small>All admission records</small></article>
+      <article class="metric-card"><span class="metric-icon">◷</span><span class="metric-label">In Progress</span><strong id="statProgress">0</strong><small>Awaiting next stage</small></article>
+      <article class="metric-card"><span class="metric-icon">✓</span><span class="metric-label">Enrolled Students</span><strong id="statEnrolled">0</strong><small>Enrollment completed</small></article>
+      <article class="metric-card"><span class="metric-icon">₨</span><span class="metric-label">Payments Received</span><strong id="statPaid">₨0</strong><small>Recorded fee receipts</small></article>
     </section>
 
-    <nav class="tabs" aria-label="Student management sections" role="tablist">
-      <button class="tab active" id="inquiryTab" type="button" role="tab" aria-selected="true" data-tab="inquiry">Inquiry</button>
-      <button class="tab" id="counselingTab" type="button" role="tab" aria-selected="false" data-tab="counseling">Counseling</button>
-      <button class="tab" id="registrationTab" type="button" role="tab" aria-selected="false" data-tab="registration">Registration</button>
-      <button class="tab" id="paymentTab" type="button" role="tab" aria-selected="false" data-tab="payment">Payment</button>
-      <button class="tab" id="admissionTab" type="button" role="tab" aria-selected="false" data-tab="admission">Admission</button>
-      <button class="tab" id="enrollmentTab" type="button" role="tab" aria-selected="false" data-tab="enrollment">Enrollment</button>
-    </nav>
+    <section class="quick-tools" aria-label="Management tools">
+      <button class="tool-button active" data-view="pipeline" type="button"><span>▦</span> Admissions</button>
+      <button class="tool-button" data-view="calendar" type="button"><span>▣</span> Academic Calendar</button>
+      <button class="tool-button" data-view="reports" type="button"><span>▤</span> Reports & Export</button>
+      <button class="tool-button" data-view="settings" type="button"><span>⚙</span> Setup & Lists</button>
+    </section>
 
-    <section class="pipeline" aria-label="Student admissions pipeline">
-      <div class="pipeline-head"><div><h2>Admission Pipeline</h2><p>Ayesha Khan · APP-2026-0041</p></div><span class="count-badge" id="pipelineStatus">Inquiry</span></div>
-      <div class="pipeline-steps">
-        <span class="pipeline-step active" data-step="inquiry">1 · Inquiry</span>
-        <span class="pipeline-step" data-step="counseling">2 · Counseling</span>
-        <span class="pipeline-step" data-step="registration">3 · Registration</span>
-        <span class="pipeline-step" data-step="payment">4 · Payment</span>
-        <span class="pipeline-step" data-step="admission">5 · Admission</span>
-        <span class="pipeline-step" data-step="enrollment">6 · Enrollment</span>
+    <section class="filters" id="filters" aria-label="Admissions filters">
+      <label class="search-filter">Search<input id="studentSearch" type="search" placeholder="Name, application, email or phone"></label>
+      <label>Campus<select id="campusFilter"><option value="">All Campuses</option><option>Main Campus</option><option>North Campus</option><option>Online Campus</option></select></label>
+      <label>Domain<select id="domainFilter"><option value="">All Domains</option><option>Science & Technology</option><option>Business Studies</option><option>Arts & Humanities</option><option>Health Sciences</option></select></label>
+      <label>Track<select id="trackFilter"><option value="">All Tracks</option><option>Undergraduate</option><option>Postgraduate</option><option>Online Certificate</option><option>Vocational Training</option></select></label>
+      <label>Department<select id="departmentFilter"><option value="">All Departments</option><option>Computer Science</option><option>Business Analytics</option><option>Engineering</option><option>Health Sciences</option></select></label>
+      <label>Status<select id="statusFilter"><option value="">All Statuses</option><option value="active">Active</option><option value="completed">Completed</option><option value="on-hold">On hold</option><option value="rejected">Rejected</option></select></label>
+    </section>
+
+    <section class="view-panel active" id="pipelineView">
+      <nav class="tabs" aria-label="Admission stages" role="tablist">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-stage-tab="inquiry">Inquiry <b id="count-inquiry">0</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-stage-tab="counseling">Counseling <b id="count-counseling">0</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-stage-tab="registration">Registration <b id="count-registration">0</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-stage-tab="payment">Payment <b id="count-payment">0</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-stage-tab="admission">Admission <b id="count-admission">0</b></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-stage-tab="enrollment">Enrollment <b id="count-enrollment">0</b></button>
+      </nav>
+
+      <section class="pipeline">
+        <div class="pipeline-head"><div><h2>Admission Pipeline</h2><p id="pipelineApplicant">Select an applicant to view their progress</p></div><span class="count-badge" id="pipelineStatus">All Stages</span></div>
+        <div class="pipeline-steps" id="pipelineSteps">
+          <span class="pipeline-step" data-step="inquiry">1 · Inquiry</span><span class="pipeline-step" data-step="counseling">2 · Counseling</span><span class="pipeline-step" data-step="registration">3 · Registration</span><span class="pipeline-step" data-step="payment">4 · Payment</span><span class="pipeline-step" data-step="admission">5 · Admission</span><span class="pipeline-step" data-step="enrollment">6 · Enrollment</span>
+        </div>
+      </section>
+
+      <div class="section-toolbar"><div><h2 id="stageHeading">Confirmed Inquiries</h2><p id="stageDescription">New applicant inquiries awaiting review</p></div><span class="count-badge" id="visibleCount">0 records</span></div>
+      <div class="entity-grid" id="applicantGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No matching applicants</h3><p>Try changing your filters or create a new inquiry.</p><button class="primary" id="emptyAdd" type="button">＋ New Inquiry</button></div>
+    </section>
+
+    <section class="view-panel" id="calendarView" hidden>
+      <div class="section-toolbar"><div><h2>Academic Calendar & Admission Planner</h2><p>Plan admission sessions, academic milestones and operational deadlines through December 2027.</p></div><button class="primary" id="addEvent" type="button">＋ Add Event</button></div>
+      <div class="calendar-controls"><button class="icon-button" id="prevMonth" aria-label="Previous month">‹</button><h2 id="calendarMonth">December 2026</h2><button class="icon-button" id="nextMonth" aria-label="Next month">›</button><button class="text-button" id="todayMonth">Today</button></div>
+      <div class="calendar-legend"><span><i class="dot admission-dot"></i> Admissions</span><span><i class="dot academic-dot"></i> Academic</span><span><i class="dot fee-dot"></i> Fee deadline</span><span><i class="dot counseling-dot"></i> Counseling</span></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="event-list"><h3>Upcoming milestones</h3><div id="upcomingEvents"></div></div>
+    </section>
+
+    <section class="view-panel" id="reportsView" hidden>
+      <div class="section-toolbar"><div><h2>Reports & Data Export</h2><p>Review admissions performance and download your browser-stored records.</p></div><div class="inline-actions"><button class="outline-button" id="exportCsv">Export Applicants CSV</button><button class="primary" id="printReport">Print Report</button></div></div>
+      <div class="report-grid">
+        <article class="report-card"><span>Applicant conversion</span><strong id="conversionRate">0%</strong><small>Enrolled / total applicants</small></article>
+        <article class="report-card"><span>Pending payments</span><strong id="pendingPayments">₨0</strong><small>Outstanding scheduled fees</small></article>
+        <article class="report-card"><span>Upcoming events</span><strong id="eventCount">0</strong><small>Scheduled milestones</small></article>
       </div>
+      <div class="table-wrap"><table class="data-table"><thead><tr><th>Stage</th><th>Applicants</th><th>Share</th></tr></thead><tbody id="stageReport"></tbody></table></div>
+      <p class="notice">Reports are calculated from this browser's local records. For shared, secure institutional reporting, connect this interface to your authenticated backend.</p>
     </section>
 
-    <section class="tab-panel active" role="tabpanel" data-panel="inquiry">
-      <div class="section-toolbar"><div><h2>Confirmed Inquiries</h2><p>Records approved for counseling review</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="inquiry" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · Computer Science · Main Campus · Undergraduate</p></div>
-          <div class="card-actions"><span class="status pending-status" data-applicant-status>New Inquiry</span><button class="workflow-button" type="button" data-action="assign-counseling">Assign to Counseling</button><button class="workflow-button secondary-action" type="button" data-action="direct-registration">Send to Registration</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tab-panel" role="tabpanel" data-panel="counseling" hidden>
-      <div class="section-toolbar"><div><h2>Counseling Assignments</h2><p>Shown only for inquiry records assigned to counseling</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="counseling" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · Computer Science · Counseling completed by Dr. Ali Hassan</p></div>
-          <div class="card-actions"><span class="status pending-status" data-applicant-status>Awaiting Counseling Approval</span><button class="workflow-button" type="button" data-action="approve-registration">Approve & Send to Registration</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tab-panel" role="tabpanel" data-panel="registration" hidden>
-      <div class="section-toolbar"><div><h2>Approved Registrations</h2><p>Applicants from counseling or direct inquiry registration</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="registration" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>APP-2026-0041 · CNIC and academic documents verified</p></div>
-          <div class="card-actions"><span class="status active-status" data-applicant-status>Ready for Registration</span><button class="workflow-button" type="button" data-action="approve-registration">Approve Registration</button><button class="workflow-button secondary-action" type="button" data-action="schedule-payment">Schedule Payment</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tab-panel" role="tabpanel" data-panel="payment" hidden>
-      <div class="section-toolbar"><div><h2>Payment for Approved Registrations</h2><p>Fees are available only after registration confirmation</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="payment" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan · Fee Schedule</h3><p id="feeScheduleText">Registration Rs. 5,000 · Tuition Rs. 45,000</p></div>
-          <div class="card-actions"><span class="status pending-status" data-applicant-status>Fee Unpaid</span><button class="workflow-button" type="button" data-action="generate-fee">Generate Fee</button><button class="workflow-button secondary-action" type="button" data-action="receive-fee">Receive Payment</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tab-panel" role="tabpanel" data-panel="admission" hidden>
-      <div class="section-toolbar"><div><h2>Confirmed Admissions</h2><p>Only applicants with received and verified payment</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="admission" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p>Computer Science · Main Campus · Payment verified</p><label class="certificate-check"><input id="certificateRequired" type="checkbox"> Certificate / Professional Certification Required</label></div>
-          <div class="card-actions"><span class="status pending-status" data-applicant-status>Payment Verified</span><button class="workflow-button" type="button" data-action="confirm-admission">Confirm Admission</button></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="tab-panel" role="tabpanel" data-panel="enrollment" hidden>
-      <div class="section-toolbar"><div><h2>Confirmed Enrollments</h2><p>Only students confirmed after admission and enrollment payment</p></div><span class="count-badge" data-stage-count>0 records</span></div>
-      <div class="entity-grid">
-        <article class="entity-card application-card" data-applicant="Ayesha Khan" data-stage="enrollment" data-campus="Main Campus" data-domain="Science & Technology" data-track="Undergraduate" data-department="Computer Science">
-          <div class="entity-icon">AK</div><div><h3>Ayesha Khan</h3><p id="enrollmentText">Computer Science · Main Campus · Semester 1</p></div>
-          <div class="card-actions"><span class="status pending-status" data-applicant-status>Awaiting Enrollment</span><button class="workflow-button" type="button" data-action="complete-enrollment">Complete Enrollment</button><button class="workflow-button secondary-action" type="button" data-action="allow-exam" disabled>Allow for Exams</button></div>
-        </article>
+    <section class="view-panel" id="settingsView" hidden>
+      <div class="section-toolbar"><div><h2>Setup & Lists</h2><p>Manage local reference options and review the current frontend configuration.</p></div></div>
+      <div class="settings-grid">
+        <article class="settings-card"><h3>Admission sessions</h3><p>Use these planning periods when creating applicant records.</p><ul><li>Spring 2027 — Jan to May 2027</li><li>Summer 2027 — Jun to Aug 2027</li><li>Fall 2027 — Sep to Dec 2027</li></ul></article>
+        <article class="settings-card"><h3>Academic planning horizon</h3><p><strong>7 December 2026 – 31 December 2027</strong></p><p>Calendar navigation is restricted to this planning window. You can create events, deadlines and reminders inside this range.</p></article>
+        <article class="settings-card"><h3>Data & privacy</h3><p>Applicant data is saved in this browser using localStorage.</p><button class="outline-button danger-button" id="resetDemo">Reset demo data</button></article>
+        <article class="settings-card"><h3>Workflow controls</h3><p>Applicants move forward only when the required stage action is completed. Payment must be recorded before admission; admission must be confirmed before enrollment.</p><span class="status-pill success">Stage validation enabled</span></article>
       </div>
     </section>
   </main>
+
+  <dialog class="app-dialog" id="recordDialog">
+    <form id="recordForm" method="dialog">
+      <div class="dialog-head"><div><p class="kicker">APPLICANT RECORD</p><h2 id="recordDialogTitle">New Inquiry</h2></div><button class="close-button" type="button" data-close="recordDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="recordId">
+      <div class="form-grid">
+        <label>Full name *<input id="fullName" required maxlength="100" placeholder="Applicant full name"></label>
+        <label>Email<input id="email" type="email" placeholder="name@example.com"></label>
+        <label>Phone<input id="phone" type="tel" placeholder="+92 300 1234567"></label>
+        <label>Campus<select id="campus" required><option>Main Campus</option><option>North Campus</option><option>Online Campus</option></select></label>
+        <label>Domain<select id="domain" required><option>Science & Technology</option><option>Business Studies</option><option>Arts & Humanities</option><option>Health Sciences</option></select></label>
+        <label>Track<select id="track" required><option>Undergraduate</option><option>Postgraduate</option><option>Online Certificate</option><option>Vocational Training</option></select></label>
+        <label>Department<select id="department" required><option>Computer Science</option><option>Business Analytics</option><option>Engineering</option><option>Health Sciences</option></select></label>
+        <label>Admission session<select id="session"><option>Spring 2027</option><option>Summer 2027</option><option>Fall 2027</option></select></label>
+        <label>Application date<input id="applicationDate" type="date" required></label>
+        <label>Registration fee (PKR)<input id="registrationFee" type="number" min="0" step="1" value="5000"></label>
+        <label>Tuition fee (PKR)<input id="tuitionFee" type="number" min="0" step="1" value="45000"></label>
+        <label class="full-field">Notes<textarea id="notes" rows="3" placeholder="Inquiry details, follow-up notes or special requirements"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button class="outline-button" type="button" data-close="recordDialog">Cancel</button><button class="primary" type="submit">Save Applicant</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog compact-dialog" id="actionDialog">
+    <form id="actionForm" method="dialog">
+      <div class="dialog-head"><div><p class="kicker">WORKFLOW ACTION</p><h2 id="actionTitle">Update applicant</h2></div><button class="close-button" type="button" data-close="actionDialog" aria-label="Close">×</button></div>
+      <div id="actionFields"></div>
+      <div class="dialog-actions"><button class="outline-button" type="button" data-close="actionDialog">Cancel</button><button class="primary" type="submit" id="actionSubmit">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog compact-dialog" id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <div class="dialog-head"><div><p class="kicker">ACADEMIC PLANNER</p><h2 id="eventDialogTitle">Add Calendar Event</h2></div><button class="close-button" type="button" data-close="eventDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="eventId">
+      <div class="form-grid">
+        <label class="full-field">Event title *<input id="eventTitle" required maxlength="120" placeholder="e.g. Fall 2027 application deadline"></label>
+        <label>Category<select id="eventCategory"><option value="admission">Admissions</option><option value="academic">Academic</option><option value="fee">Fee deadline</option><option value="counseling">Counseling</option></select></label>
+        <label>Date *<input id="eventDate" type="date" required min="2026-12-07" max="2027-12-31"></label>
+        <label class="full-field">Description<textarea id="eventDescription" rows="3" placeholder="Optional details"></textarea></label>
+      </div>
+      <div class="dialog-actions"><button class="outline-button" type="button" data-close="eventDialog">Cancel</button><button class="primary" type="submit">Save Event</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
   <script src="../../assets/js/student-controller.js"></script>
 </body>
 </html>
