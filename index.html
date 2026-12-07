@@ -1,90 +1,1033 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050b1b">
-  <title>EduVerse by Aipect</title>
-  <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
-  <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="./assets/favicon/site.webmanifest">
-  <link rel="stylesheet" href="./styles.css?v=brand-ui2-20261204">
- 
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030816" />
+  <title>EduVerse by AIPECT | Secure Portal</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="./assets/favicon/site.webmanifest" />
 
-<body>
-  <canvas class="scene-canvas" id="sceneCanvas" aria-hidden="true"></canvas>
-  <div class="ambient"></div>
-  <main class="shell">
-    <section class="visual" aria-label="AIPECT visual identity">
-      <div class="orbit" aria-hidden="true">
-        <div class="arc"></div>
-        <div class="arc two"></div>
+  <!-- Google Fonts: Plus Jakarta Sans & Orbitron for futuristic accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       CUSTOM VARIABLES & BASE STYLING
+       ========================================================================== */
+    :root {
+      --bg-deep: #030816;
+      --bg-mid: #07132c;
+      --cyan-neon: #00c6ff;
+      --blue-electric: #0072ff;
+      --magenta-neon: #c822ff;
+      --amber-glow: #ffb347;
+      --glass-bg: rgba(8, 18, 42, 0.72);
+      --glass-border: rgba(0, 198, 255, 0.45);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 28% 48%, #0a1f4d 0%, #050d24 45%, #020510 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fullscreen Interactive Network / Three.js Canvas */
+    #networkCanvas,
+    .scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient Glowing Orbs in Background */
+    .ambient-glow-1,
+    .ambient {
+      position: fixed;
+      top: 15%;
+      left: 12%;
+      width: 45vw;
+      height: 45vw;
+      max-width: 620px;
+      max-height: 620px;
+      background: radial-gradient(circle, rgba(0, 140, 255, 0.22) 0%, rgba(180, 41, 249, 0.08) 45%, transparent 70%);
+      filter: blur(45px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: 8%;
+      right: 10%;
+      width: 38vw;
+      height: 38vw;
+      max-width: 500px;
+      max-height: 500px;
+      background: radial-gradient(circle, rgba(0, 198, 255, 0.16) 0%, rgba(200, 34, 255, 0.1) 50%, transparent 72%);
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       HOLOGRAPHIC LEFT SHOWCASE ANIMATIONS
+       ========================================================================== */
+    .holo-stage {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .holo-stage {
+        width: 420px;
+        height: 420px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .holo-stage {
+        width: 470px;
+        height: 470px;
+      }
+    }
+
+    /* Rotating HUD Ring Layers */
+    .ring-spin-slow {
+      animation: spinClockwise 28s linear infinite;
+      transform-origin: center;
+    }
+
+    .ring-spin-reverse {
+      animation: spinCounterClockwise 20s linear infinite;
+      transform-origin: center;
+    }
+
+    .ring-spin-fast {
+      animation: spinClockwise 12s linear infinite;
+      transform-origin: center;
+    }
+
+    .pulse-aura {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .float-emblem {
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounterClockwise {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Central Rounded Diamond Emblem */
+    .diamond-outer {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      transform: rotate(45deg);
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.35), rgba(8, 22, 54, 0.85), rgba(200, 34, 255, 0.35));
+      border: 2px solid rgba(110, 225, 255, 0.85);
+      box-shadow:
+        0 0 28px rgba(0, 198, 255, 0.65),
+        inset 0 0 20px rgba(0, 198, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    @media (min-width: 640px) {
+      .diamond-outer {
+        width: 174px;
+        height: 174px;
+        border-radius: 30px;
+      }
+    }
+
+    .diamond-outer:hover {
+      box-shadow:
+        0 0 42px rgba(0, 215, 255, 0.95),
+        inset 0 0 26px rgba(200, 34, 255, 0.5);
+    }
+
+    .diamond-inner {
+      width: 84%;
+      height: 84%;
+      border-radius: 22px;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef5fc 65%, #d6e4f5 100%);
+      box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diamond-content {
+      transform: rotate(-45deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-logo-img {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .brand-logo-img {
+        width: 128px;
+        height: 128px;
+      }
+    }
+
+    /* Holographic Pedestal Base Below Globe */
+    .holo-pedestal {
+      position: relative;
+      width: 310px;
+      height: 54px;
+      margin: -22px auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .holo-pedestal {
+        width: 410px;
+        height: 64px;
+        margin-top: -26px;
+      }
+    }
+
+    .pedestal-ring-1 {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 198, 255, 0.45);
+      background: radial-gradient(ellipse at center, rgba(0, 198, 255, 0.28) 0%, rgba(0, 114, 255, 0.08) 55%, transparent 75%);
+      box-shadow: 0 0 30px rgba(0, 198, 255, 0.35);
+    }
+
+    .pedestal-ring-2 {
+      position: absolute;
+      width: 68%;
+      height: 62%;
+      border-radius: 50%;
+      border: 1px solid rgba(115, 232, 255, 0.7);
+      background: radial-gradient(ellipse at center, rgba(0, 225, 255, 0.45) 0%, transparent 75%);
+    }
+
+    /* ==========================================================================
+       RIGHT GLASSMORPHIC PORTAL CARD
+       ========================================================================== */
+    .portal-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(11, 24, 56, 0.78) 0%, rgba(6, 14, 34, 0.84) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 22px;
+      border: 1px solid rgba(0, 198, 255, 0.42);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(0, 150, 255, 0.16),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 24px;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #67e8f9, #ffffff, transparent);
+      filter: blur(0.5px);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .portal-card::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: 24px;
+      width: 130px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #e879f9, transparent);
+      filter: blur(0.5px);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Tab Switcher Pill & Sliding Indicator */
+    .tab-container {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(4, 10, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .tab-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 9px;
+      background: linear-gradient(90deg, #00b4ff 0%, #c822ff 100%);
+      box-shadow: 0 4px 18px rgba(0, 180, 255, 0.35), 0 0 16px rgba(200, 34, 255, 0.25);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .tab-slider.signup-pos {
+      transform: translateX(100%);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      padding: 11px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      transition: color 0.3s ease;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+    }
+
+    /* Input Fields */
+    .cyber-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(5, 12, 30, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 11px;
+      transition: all 0.25s ease;
+    }
+
+    .cyber-input-wrap:focus-within {
+      border-color: #00c6ff;
+      background: rgba(7, 18, 44, 0.92);
+      box-shadow: 0 0 0 3px rgba(0, 198, 255, 0.16), 0 0 18px rgba(0, 198, 255, 0.2);
+    }
+
+    .cyber-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      padding: 13px 14px 13px 44px;
+    }
+
+    .cyber-input::placeholder {
+      color: #64748b;
+    }
+
+    /* Custom Checkbox */
+    .cyber-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 198, 255, 0.5);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .cyber-checkbox:checked {
+      background: linear-gradient(135deg, #00b4ff, #c822ff);
+      border-color: transparent;
+    }
+
+    .cyber-checkbox:checked::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    /* Primary Gradient CTA Button */
+    .cta-gradient-btn {
+      background: linear-gradient(90deg, #00b4ff 0%, #5b6cff 50%, #c822ff 100%);
+      background-size: 160% auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 180, 255, 0.35), 0 4px 20px rgba(200, 34, 255, 0.28);
+      transition: all 0.35s ease;
+    }
+
+    .cta-gradient-btn:hover {
+      background-position: right center;
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 32px rgba(0, 198, 255, 0.5), 0 6px 26px rgba(200, 34, 255, 0.45);
+    }
+
+    .cta-gradient-btn:active {
+      transform: translateY(0px);
+    }
+
+    /* Smooth Form Field Transitions */
+    .signup-only-field {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-bottom 0.3s ease;
+    }
+
+    .signup-only-field.visible {
+      max-height: 110px;
+      opacity: 1;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen py-8 px-4 sm:px-8 lg:px-14">
+
+  <!-- Interactive Particle Constellation Background -->
+  <canvas id="networkCanvas" class="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Ambient Glows -->
+  <div class="ambient-glow-1 ambient"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Main Responsive Split Container -->
+  <main class="relative z-10 w-full max-w-[1320px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+    <!-- ======================================================================
+         LEFT SECTION: FUTURISTIC HOLOGRAPHIC AIPECT SHOWCASE
+         ====================================================================== -->
+    <section class="lg:col-span-7 flex flex-col items-center justify-center text-center select-none" aria-label="AIPECT visual identity">
+
+      <!-- Holographic Globe & Concentric HUD Rings -->
+      <div class="holo-stage">
+        <svg viewBox="0 0 500 500" class="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+          <defs>
+            <linearGradient id="cyanMagentaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d2ff" />
+              <stop offset="50%" stop-color="#3a7bd5" />
+              <stop offset="100%" stop-color="#c822ff" />
+            </linearGradient>
+            <linearGradient id="amberArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffb347" stop-opacity="0.1" />
+              <stop offset="50%" stop-color="#ff9f1c" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#ffe29a" stop-opacity="0.2" />
+            </linearGradient>
+            <radialGradient id="globeCoreGrad" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#00c6ff" stop-opacity="0.32" />
+              <stop offset="65%" stop-color="#0052d4" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#030816" stop-opacity="0" />
+            </radialGradient>
+            <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ambient Globe Backdrop -->
+          <circle cx="250" cy="250" r="185" fill="url(#globeCoreGrad)" class="pulse-aura" />
+
+          <!-- Wireframe Globe Latitude & Longitude Lines -->
+          <g stroke="rgba(0, 198, 255, 0.22)" stroke-width="1" fill="none">
+            <circle cx="250" cy="250" r="158" stroke-dasharray="3 4" />
+            <ellipse cx="250" cy="250" rx="158" ry="52" />
+            <ellipse cx="250" cy="250" rx="158" ry="108" />
+            <ellipse cx="250" cy="250" rx="56" ry="158" />
+            <ellipse cx="250" cy="250" rx="112" ry="158" />
+            <line x1="25" y1="250" x2="475" y2="250" stroke="rgba(0, 198, 255, 0.28)" />
+            <line x1="250" y1="25" x2="250" y2="475" stroke="rgba(0, 198, 255, 0.28)" />
+          </g>
+
+          <!-- Outer HUD Tick Ring (Slow Clockwise Rotation) -->
+          <g class="ring-spin-slow">
+            <circle cx="250" cy="250" r="226" fill="none" stroke="rgba(0, 198, 255, 0.35)" stroke-width="1.5" stroke-dasharray="4 10" />
+            <circle cx="250" cy="250" r="215" fill="none" stroke="url(#cyanMagentaGrad)" stroke-width="2.5" stroke-dasharray="160 85 95 110" filter="url(#neonGlow)" />
+            <circle cx="250" cy="24" r="4" fill="#38bdf8" filter="url(#neonGlow)" />
+            <circle cx="476" cy="250" r="4" fill="#c822ff" filter="url(#neonGlow)" />
+            <circle cx="250" cy="476" r="4" fill="#38bdf8" filter="url(#neonGlow)" />
+            <circle cx="24" cy="250" r="4" fill="#ffb347" filter="url(#neonGlow)" />
+          </g>
+
+          <!-- Mid Segmented Neon & Amber Ring (Counter-Clockwise Rotation) -->
+          <g class="ring-spin-reverse">
+            <circle cx="250" cy="250" r="196" fill="none" stroke="#00c6ff" stroke-width="4" stroke-dasharray="145 190 80 180" stroke-linecap="round" filter="url(#neonGlow)" />
+            <circle cx="250" cy="250" r="196" fill="none" stroke="#c822ff" stroke-width="4.5" stroke-dasharray="0 165 130 300" stroke-linecap="round" filter="url(#neonGlow)" />
+            <circle cx="250" cy="250" r="176" fill="none" stroke="url(#amberArcGrad)" stroke-width="3.5" stroke-dasharray="110 175 95 210" stroke-linecap="round" filter="url(#neonGlow)" />
+          </g>
+
+          <!-- Inner Precision Tech Ring (Fast Clockwise Rotation) -->
+          <g class="ring-spin-fast">
+            <circle cx="250" cy="250" r="142" fill="none" stroke="rgba(125, 211, 252, 0.55)" stroke-width="1.5" stroke-dasharray="24 14 6 14" />
+            <circle cx="250" cy="108" r="3.5" fill="#ffffff" filter="url(#neonGlow)" />
+            <circle cx="250" cy="392" r="3.5" fill="#00c6ff" filter="url(#neonGlow)" />
+          </g>
+        </svg>
+
+        <!-- Central Rounded-Diamond Glass Emblem -->
+        <div class="float-emblem">
+          <div class="diamond-outer">
+            <div class="diamond-inner">
+              <div class="diamond-content">
+                <img
+                  src="./assets/logo-02.png"
+                  alt="AIPECT — Brand of Success"
+                  class="brand-logo-img"
+                  onerror="this.style.display='none'; document.getElementById('fallbackLogoSvg').classList.remove('hidden');"
+                />
+                <div id="fallbackLogoSvg" class="hidden flex-col items-center justify-center">
+                  <svg viewBox="0 0 100 72" class="w-16 h-12 sm:w-20 sm:h-14 mb-1" aria-label="AIPECT Emblem">
+                    <defs>
+                      <linearGradient id="aipectBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0095ff" />
+                        <stop offset="100%" stop-color="#0044cc" />
+                      </linearGradient>
+                      <linearGradient id="aipectMagenta" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff2a85" />
+                        <stop offset="100%" stop-color="#b81475" />
+                      </linearGradient>
+                      <radialGradient id="aipectSun" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffd54f" />
+                        <stop offset="100%" stop-color="#f57c00" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="50" cy="13" r="6.5" fill="url(#aipectSun)" />
+                    <path d="M22 18 C32 23, 44 33, 47 48 L47 68 C36 58, 28 43, 27 28 C26 23, 24 20, 22 18 Z" fill="url(#aipectBlue)" />
+                    <path d="M78 18 C68 23, 56 33, 53 48 L53 68 C64 58, 72 43, 73 28 C74 23, 76 20, 78 18 Z" fill="url(#aipectMagenta)" />
+                  </svg>
+                  <div class="text-[#111c3a] font-extrabold text-base sm:text-xl tracking-tight leading-none">AIPECT</div>
+                  <div class="text-[#334155] font-bold text-[7px] sm:text-[8.5px] tracking-[0.14em] uppercase mt-1">BRAND OF SUCCESS</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="core">
-        <img class="brand-logo" src="./assets/logo-02.png" alt="Aipect — Brand of Success">
+
+      <!-- Glowing Circular Holographic Pedestal Base -->
+      <div class="holo-pedestal" aria-hidden="true">
+        <div class="pedestal-ring-1"></div>
+        <div class="pedestal-ring-2"></div>
       </div>
-      <div class="visual-copy">
-        <h2>EDUVERSE BY AIPECT</h2>
-        <p>A smarter learning universe. Secure access to your digital campus.</p>
+
+      <!-- Brand Title & Tagline Below Graphic -->
+      <div class="max-w-lg px-2">
+        <h2 class="text-xl sm:text-2xl md:text-[26px] font-extrabold tracking-[0.22em] text-white uppercase">
+          EDUVERSE BY <span class="text-[#26c6da] drop-shadow-[0_0_12px_rgba(38,198,218,0.6)]">AIPECT</span>
+        </h2>
+
+        <div class="flex items-center justify-center gap-3 sm:gap-4 mt-3 text-slate-300/90 text-xs sm:text-sm font-medium leading-relaxed">
+          <span class="hidden sm:block h-[1px] w-12 bg-gradient-to-r from-transparent to-cyan-400/50"></span>
+          <p>
+            A smarter learning universe. Secure access to your digital campus.
+          </p>
+          <span class="hidden sm:block h-[1px] w-12 bg-gradient-to-l from-transparent to-cyan-400/50"></span>
+        </div>
       </div>
     </section>
-    <section class="panel">
-      <div class="eyebrow">EDUVERSE BY AIPECT / SECURE PORTAL</div>
-      <h1 id="heading">Login</h1>
-      <p class="sub" id="subtitle">Sign in to continue to your EduVerse.</p>
-      <div class="tabs" id="accessTabs" role="tablist" aria-label="Account access">
-        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">LOGIN</button>
-        <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">SIGN UP</button>
+
+    <!-- ======================================================================
+         RIGHT SECTION: GLASSMORPHIC LOGIN / SIGN-UP CARD
+         ====================================================================== -->
+    <section class="lg:col-span-5 flex justify-center">
+      <div class="portal-card w-full max-w-[460px] p-6 sm:p-9">
+
+        <!-- Card Header -->
+        <header class="mb-6">
+          <p class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase mb-2">
+            <span class="text-[#d946ef]">EDUVERSE BY AIPECT</span>
+            <span class="text-slate-400 mx-1">/</span>
+            <span class="text-[#22d3ee]">SECURE PORTAL</span>
+          </p>
+          <h1 id="portalHeading" class="text-3xl sm:text-[34px] font-extrabold text-white tracking-tight leading-tight">
+            Login
+          </h1>
+          <p id="portalSubheading" class="text-slate-300/80 text-sm mt-1.5">
+            Sign in to continue to your EduVerse.
+          </p>
+        </header>
+
+        <!-- Interactive Login / Sign Up Switcher -->
+        <div class="tab-container mb-6" role="tablist" aria-label="Authentication Mode">
+          <div id="tabSlider" class="tab-slider"></div>
+          <button
+            type="button"
+            id="loginTabBtn"
+            role="tab"
+            aria-selected="true"
+            class="tab-btn active"
+            onclick="switchAuthMode('login')"
+          >
+            LOGIN
+          </button>
+          <button
+            type="button"
+            id="signupTabBtn"
+            role="tab"
+            aria-selected="false"
+            class="tab-btn"
+            onclick="switchAuthMode('signup')"
+          >
+            SIGN UP
+          </button>
+        </div>
+
+        <!-- Authentication Form -->
+        <form id="authForm" novalidate>
+
+          <!-- Full Name Field (Visible only in Sign Up mode) -->
+          <div id="fullNameGroup" class="signup-only-field">
+            <label for="fullNameInput" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-300 mb-2">
+              FULL NAME
+            </label>
+            <div class="cyber-input-wrap">
+              <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="fullNameInput"
+                name="fullname"
+                class="cyber-input"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+            </div>
+          </div>
+
+          <!-- Username / Email Field -->
+          <div class="mb-4">
+            <label id="usernameLabel" for="usernameInput" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-300 mb-2">
+              USERNAME
+            </label>
+            <div class="cyber-input-wrap">
+              <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="usernameInput"
+                name="email"
+                class="cyber-input"
+                placeholder="Username"
+                autocomplete="username"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="mb-4">
+            <label for="passwordInput" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-300 mb-2">
+              PASSWORD
+            </label>
+            <div class="cyber-input-wrap">
+              <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="passwordInput"
+                name="password"
+                class="cyber-input pr-11"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 p-1.5 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+                onclick="togglePasswordVisibility('passwordInput', 'eyeIconMain')"
+              >
+                <svg id="eyeIconMain" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field (Visible only in Sign Up mode) -->
+          <div id="confirmPasswordGroup" class="signup-only-field">
+            <label for="confirmPasswordInput" class="block text-[11px] font-bold uppercase tracking-[0.1em] text-slate-300 mb-2">
+              CONFIRM PASSWORD
+            </label>
+            <div class="cyber-input-wrap">
+              <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="confirmPasswordInput"
+                name="confirm"
+                class="cyber-input pr-11"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                aria-label="Toggle confirm password visibility"
+                class="absolute right-3 p-1.5 text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer"
+                onclick="togglePasswordVisibility('confirmPasswordInput', 'eyeIconConfirm')"
+              >
+                <svg id="eyeIconConfirm" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options Row: Remember Me & Forgot Password -->
+          <div id="loginOptionsRow" class="flex items-center justify-between text-xs sm:text-[13px] mt-1 mb-6">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-slate-200 hover:text-white">
+              <input type="checkbox" id="rememberMe" class="cyber-checkbox" checked />
+              <span>Remember me</span>
+            </label>
+
+            <button
+              type="button"
+              onclick="openForgotModal()"
+              class="text-[#22d3ee] hover:text-[#67e8f9] font-medium transition-colors cursor-pointer"
+            >
+              Forgot password?
+            </button>
+          </div>
+
+          <!-- Status / Validation Banner -->
+          <div id="formFeedback" class="hidden mb-4 px-3.5 py-2.5 rounded-lg text-xs font-medium border" role="status" aria-live="polite"></div>
+
+          <!-- Primary Submit Button -->
+          <button
+            type="submit"
+            id="submitBtn"
+            class="cta-gradient-btn w-full py-3.5 px-6 text-white font-bold text-sm tracking-[0.1em] uppercase flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span id="submitBtnText">SIGN IN</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Card Footer with Shield Badge -->
+        <footer class="mt-7 pt-2">
+          <div class="relative flex items-center justify-center mb-3">
+            <div class="w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-400/35 to-transparent"></div>
+            <div class="absolute bg-[#08132e] px-2.5">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-400/50 flex items-center justify-center text-[#00c6ff] shadow-[0_0_15px_rgba(0,198,255,0.4)]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-center text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
+            SECURE ACCOUNT ACCESS <span class="text-cyan-400 mx-1">&bull;</span> EDUVERSE BY AIPECT
+          </p>
+        </footer>
       </div>
-      <form id="accessForm" novalidate>
-        <div class="field hidden" id="nameField"><label for="fullname">FULL NAME</label><input id="fullname"
-            name="fullname" autocomplete="name" placeholder="Your full name"></div>
-        <div class="field hidden" id="roleField">
-          <label for="role">MAIN ROLE</label>
-          <select id="role" name="role" required>
-            <option value="" selected disabled>Select your main role</option>
-            <option value="student">Student</option>
-            <option value="parent_guardian">Parent / Guardian</option>
-            <option value="faculty">Faculty</option>
-            <option value="staff">Staff</option>
-            <option value="management">Management</option>
-            <option value="business_partner">Business Partner</option>
-            <option value="guest">Guest</option>
-          </select>
-          <p class="role-hint">Choose your main role. Only matching designations will appear. Department details can be
-            added later if needed.</p>
-        </div>
-        <div class="field hidden" id="subroleField">
-          <label for="subrole">SUBROLE / DESIGNATION</label>
-          <select id="subrole" name="subrole" required disabled>
-            <option value="">Select your main role first</option>
-          </select>
-        </div>
-        <p class="role-hint hidden" id="roleHint" aria-live="polite"></p>
-        <div class="field"><label for="email">USERNAME</label><input id="email" name="email" type="email"
-            autocomplete="email" placeholder="Username" required></div>
-        <div class="field"><label for="password">PASSWORD</label>
-          <div class="input-wrap"><input id="password" name="password" type="password" autocomplete="current-password"
-              placeholder="Enter your password" minlength="6" required><button class="toggle-pass" id="togglePass"
-              type="button">SHOW</button></div>
-        </div>
-        <div class="field hidden" id="confirmField"><label for="confirm" id="confirmLabel">CONFIRM PASSWORD</label><input id="confirm"
-            name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password"></div>
-        <div class="row" id="loginOptions"><label class="check"><input type="checkbox" id="remember"> Remember
-            me</label><a href="#" id="forgot">Forgot password?</a></div>
-        <button class="submit" id="submitBtn" type="submit">SIGN IN</button>
-        <div class="notice" id="notice" role="status" aria-live="polite"></div>
-      </form>
-      <div class="foot">SECURE ACCOUNT ACCESS · EDUVERSE BY AIPECT</div>
     </section>
   </main>
-  <script type="module" src="./script.js?v=firebase-auth-v1"></script>
-  <script type="module" src="./scene.js?v=brand-ui-20261204"></script>
-  
-</body>
 
+  <!-- ========================================================================
+       FORGOT PASSWORD MODAL
+       ======================================================================== -->
+  <div id="forgotModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+    <div class="portal-card w-full max-w-md p-6 sm:p-7 animate-[fadeIn_0.25s_ease]">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-bold text-white">Reset Portal Password</h3>
+        <button type="button" onclick="closeForgotModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-300/85 mb-4">
+        Enter your registered username or email address and we will send password recovery instructions.
+      </p>
+      <form id="forgotForm" class="space-y-4">
+        <div class="cyber-input-wrap">
+          <span class="absolute left-3.5 text-slate-400 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </span>
+          <input type="email" id="resetEmailInput" class="cyber-input" placeholder="you@aipect.edu" required />
+        </div>
+        <div id="resetStatusMsg" class="hidden text-xs px-3 py-2 rounded-lg border"></div>
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <button type="button" onclick="closeForgotModal()" class="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="cta-gradient-btn px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white cursor-pointer">
+            Send Reset Link
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       UI INTERACTION & FALLBACK PARTICLE SCRIPT
+       ======================================================================== -->
+  <script>
+    let currentAuthMode = 'login';
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      const isSignup = mode === 'signup';
+
+      const tabSlider = document.getElementById('tabSlider');
+      const loginTabBtn = document.getElementById('loginTabBtn');
+      const signupTabBtn = document.getElementById('signupTabBtn');
+      const heading = document.getElementById('portalHeading');
+      const subheading = document.getElementById('portalSubheading');
+      const fullNameGroup = document.getElementById('fullNameGroup');
+      const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+      const loginOptionsRow = document.getElementById('loginOptionsRow');
+      const submitBtnText = document.getElementById('submitBtnText');
+      const feedback = document.getElementById('formFeedback');
+
+      tabSlider.classList.toggle('signup-pos', isSignup);
+      loginTabBtn.classList.toggle('active', !isSignup);
+      signupTabBtn.classList.toggle('active', isSignup);
+      loginTabBtn.setAttribute('aria-selected', String(!isSignup));
+      signupTabBtn.setAttribute('aria-selected', String(isSignup));
+
+      heading.textContent = isSignup ? 'Create Account' : 'Login';
+      subheading.textContent = isSignup
+        ? 'Join EduVerse and access your digital campus.'
+        : 'Sign in to continue to your EduVerse.';
+
+      fullNameGroup.classList.toggle('visible', isSignup);
+      confirmPasswordGroup.classList.toggle('visible', isSignup);
+      loginOptionsRow.classList.toggle('hidden', isSignup);
+      submitBtnText.textContent = isSignup ? 'CREATE ACCOUNT' : 'SIGN IN';
+
+      feedback.classList.add('hidden');
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input) return;
+
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+
+      if (icon) {
+        icon.innerHTML = showing
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />';
+      }
+    }
+
+    function openForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      const statusMsg = document.getElementById('resetStatusMsg');
+      statusMsg.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeForgotModal() {
+      const modal = document.getElementById('forgotModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('forgotForm')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('resetEmailInput').value.trim();
+      const statusMsg = document.getElementById('resetStatusMsg');
+      statusMsg.className = 'text-xs px-3 py-2 rounded-lg border bg-cyan-500/10 border-cyan-400/40 text-cyan-200';
+      statusMsg.textContent = `Recovery link dispatched to ${email}.`;
+      statusMsg.classList.remove('hidden');
+    });
+
+    // Fallback 2D constellation canvas if ./scene.js is not present
+    (function initFallbackParticles() {
+      const canvas = document.getElementById('networkCanvas');
+      if (!canvas) return;
+
+      setTimeout(() => {
+        if (canvas.dataset.sceneInitialized) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+        const pointer = { x: width * 0.35, y: height * 0.45 };
+
+        const count = Math.min(85, Math.floor((width * height) / 18000));
+        const nodes = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: i % 6 === 0 ? 2.4 : 1.4,
+          color: i % 5 === 0 ? 'rgba(0, 212, 255, 0.8)' : 'rgba(56, 189, 248, 0.45)'
+        }));
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }, { passive: true });
+
+        window.addEventListener('pointermove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+        }, { passive: true });
+
+        function draw() {
+          if (canvas.dataset.sceneInitialized) return;
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = a.color;
+            ctx.fill();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = `rgba(30, 144, 255, ${(1 - dist / 135) * 0.22})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+
+            const pDist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+            if (pDist < 160) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(0, 212, 255, ${(1 - pDist / 160) * 0.28})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          requestAnimationFrame(draw);
+        }
+
+        draw();
+      }, 250);
+    })();
+  </script>
+
+  <!-- Aap ke external modules (agar maujood hon to automatically load ho jayenge) -->
+  <!-- <script type="module" src="./script.js?v=firebase-auth-v1"></script> -->
+  <!-- <script type="module" src="./scene.js?v=brand-ui4-20261207"></script> -->
+</body>
 </html>

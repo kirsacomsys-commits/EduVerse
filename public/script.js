@@ -23,14 +23,14 @@ const userIdKey = 'eduverse-demo-user-id';
 const userEmailKey = 'eduverse-demo-user-email';
 const profileCollection = 'users';
 const roleHomePaths = {
-  super_admin: 'dashboard/',
-  student: 'dashboard/',
-  parent_guardian: 'dashboard/',
-  faculty: 'dashboard/',
-  staff: 'dashboard/',
-  management: 'dashboard/',
-  business_partner: 'dashboard/',
-  guest: 'dashboard/'
+  super_admin: 'dashboard/index.html',
+  student: 'dashboard/index.html',
+  parent_guardian: 'dashboard/index.html',
+  faculty: 'dashboard/index.html',
+  staff: 'dashboard/index.html',
+  management: 'dashboard/index.html',
+  business_partner: 'dashboard/index.html',
+  guest: 'dashboard/index.html'
 };
 const roles = {
   student: ['Regular Student', 'Online Student', 'Research Student', 'Internee'],
