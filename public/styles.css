@@ -805,3 +805,191 @@
         font-size: 26px;
       }
     }
+
+/* =====================================
+   AIPECT EDUVERSE ORANGE NEON EDITION
+===================================== */
+
+:root {
+  --ai-blue: #00bfff;
+  --ai-purple: #a52cff;
+  --ai-orange: #ff8a24;
+  --ai-orange-light: #ffb347;
+  --ai-dark: #020b20;
+}
+
+/* ORANGE HOLOGRAM RINGS */
+
+.orbit-one {
+  border-top-color: var(--ai-orange);
+  box-shadow:
+    0 0 15px var(--ai-orange),
+    0 0 35px rgba(255,138,36,.35);
+}
+
+.orbit-two {
+  border-left-color: var(--ai-purple);
+  border-right-color: var(--ai-orange);
+}
+
+.orbit-three {
+  border-bottom-color: var(--ai-orange-light);
+}
+
+.orbit-four {
+  border-left-color: var(--ai-blue);
+  border-right-color: var(--ai-orange);
+  box-shadow: 0 0 18px rgba(255,138,36,.3);
+}
+
+/* BRAND TEXT */
+
+.hero-content h1 span {
+  background: linear-gradient(
+    90deg,
+    #00bfff,
+    #ff8a24
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LOGIN CARD ORANGE GLOW */
+
+.login-card {
+  border: 1px solid rgba(0,191,255,.75);
+
+  box-shadow:
+    0 0 25px rgba(0,145,255,.2),
+    0 0 35px rgba(255,138,36,.08),
+    inset 0 0 30px rgba(0,100,255,.05);
+}
+
+/* BRAND LABEL */
+
+.brand-label {
+  background: linear-gradient(
+    90deg,
+    #ff8a24,
+    #d65cff,
+    #00bfff
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ACTIVE LOGIN / SIGNUP TAB */
+
+.tabs button.active {
+  background: linear-gradient(
+    105deg,
+    #00bfff 0%,
+    #6545ed 55%,
+    #ff8a24 100%
+  );
+
+  box-shadow:
+    0 0 18px rgba(0,191,255,.4),
+    0 0 20px rgba(255,138,36,.25);
+}
+
+/* INPUT FOCUS */
+
+.input-box:focus-within {
+  border-color: var(--ai-orange);
+
+  box-shadow:
+    0 0 12px rgba(255,138,36,.35),
+    0 0 20px rgba(0,191,255,.15);
+}
+
+/* PASSWORD ICON */
+
+.eye-button:hover {
+  color: var(--ai-orange);
+}
+
+/* FORGOT PASSWORD */
+
+.form-options a {
+  color: var(--ai-orange);
+}
+
+.form-options a:hover {
+  color: var(--ai-orange-light);
+  text-shadow: 0 0 12px var(--ai-orange);
+}
+
+/* MAIN SIGN IN BUTTON */
+
+.submit-btn {
+  background: linear-gradient(
+    100deg,
+    #079fff 0%,
+    #6545ed 50%,
+    #ff8a24 100%
+  );
+
+  box-shadow:
+    0 0 20px rgba(0,145,255,.3),
+    0 0 20px rgba(255,138,36,.2);
+
+  transition: all .35s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 25px rgba(0,191,255,.5),
+    0 0 35px rgba(255,138,36,.4);
+}
+
+/* ORANGE LOGO ACCENT */
+
+.logo-symbol {
+  color: var(--ai-orange);
+  text-shadow: 0 0 15px rgba(255,138,36,.5);
+}
+
+/* HOLOGRAM FLOOR */
+
+.ground-light {
+  border-color: var(--ai-orange);
+  box-shadow:
+    0 0 20px rgba(0,191,255,.6),
+    0 0 35px rgba(255,138,36,.35);
+}
+
+/* SECURITY FOOTER */
+
+.security-line {
+  background: linear-gradient(
+    90deg,
+    #00bfff,
+    #ff8a24,
+    #00bfff
+  );
+}
+
+.security-line span {
+  color: var(--ai-orange);
+}
+
+/* CHECKBOX */
+
+.remember input {
+  accent-color: var(--ai-orange);
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ai-orange);
+  outline-offset: 3px;
+}
