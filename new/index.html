@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Animation V11 - Orbital &amp; Star Map</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <div class="otp-card">
+    <div class="top-bar">
+      <div class="datetime-display" id="datetime-display">Loading date &amp; time...</div>
+      <div class="top-controls">
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-btn active" id="dotModeBtn">Dot Matrix</button>
+          <button type="button" class="mode-btn" id="orbitModeBtn">Orbit Map</button>
+        </div>
+        <button type="button" class="sound-btn" id="sound-toggle">Sound: ON</button>
+      </div>
+    </div>
+
+    <h2>Check your phone</h2>
+    <p class="subtitle">Enter the code we sent to <span>+1 (415) 555-0172</span></p>
+
+    <div class="meta-row">
+      <div class="pill" id="timer-pill">
+        <span>Expires in:</span>
+        <span class="pill-value" id="timer-display">03:00</span>
+      </div>
+      <div class="pill" id="attempts-pill">
+        <span>Retries left:</span>
+        <span class="pill-value" id="attempts-display">3</span>
+      </div>
+    </div>
+
+    <div class="otp-container" id="otp-wrapper">
+      <input
+        type="text"
+        id="hidden-input"
+        maxlength="6"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        autofocus
+      />
+    </div>
+
+    <div class="orbital-stage" id="orbital-stage" aria-label="6-digit orbital star map">
+      <div class="star-map-wrap" id="star-map">
+        <div class="orbit-ring outer"></div>
+        <div class="orbit-ring inner"></div>
+        <div class="center-core">
+          <span>OTP</span>
+          <small>V11</small>
+        </div>
+      </div>
+      <div class="node-inspector" id="node-inspector">
+        <div>
+          <strong id="inspector-title">Slot 1 • Primary Node</strong><br />
+          <span id="inspector-sub">Click any orbiting digit node to inspect or focus input</span>
+        </div>
+        <span class="node-badge" id="inspector-badge">EMPTY</span>
+      </div>
+    </div>
+
+    <div class="status-msg" id="status-msg"></div>
+
+    <div class="verified-badge" id="verified-badge">
+      <span class="tick-icon">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
+      <span>Code Verified</span>
+    </div>
+
+    <button type="button" class="verify-btn" id="verify-btn" disabled>Verify Code</button>
+
+    <div class="footer-text">
+      Didn't get a code? <button type="button" id="resend-btn">Resend</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
